@@ -1,6 +1,6 @@
 @font-face {
   font-family: Onest;
-  src: url(assets/fonts/onest.ttf) format("truetype");
+  src: url(assets/fonts/onest.woff2) format("woff2");
   font-display: swap;
   font-weight: 100 900;
 }
@@ -47,7 +47,7 @@ p { font-size:var(--body); font-weight:500; line-height:1.32; letter-spacing:-.0
 }
 .cover::after,.guide::after {
   content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
-  background:url(assets/paper.svg) repeat; opacity:.2; mix-blend-mode:multiply;
+  background:url(assets/paper.png) repeat; opacity:.2;
 }
 .mast,footer { display:flex; align-items:center; font-size:var(--small); font-weight:500; letter-spacing:-.026em }
 .mast { z-index:5; justify-content:space-between; gap:2.5vw }
@@ -91,9 +91,9 @@ nav :is(a,button):hover::after,footer a:hover::after { transform:scaleX(1) }
 .pool { fill:var(--ink); transform-box:fill-box; transform-origin:center }
 .pieces { position:absolute; inset:0; pointer-events:none }
 .piece { position:absolute; aspect-ratio:1; object-fit:contain; filter:drop-shadow(.18cqw .38cqw 0 #11132f30) }
-.drift { width:11%; left:11%; top:48%; rotate:-24deg; --depth:1.55 }
-.floe { width:9.2%; left:81%; top:49%; rotate:17deg; --depth:1.9 }
-.spark { width:6%; left:63%; top:5%; rotate:14deg; --depth:.86 }
+.drift { width:11%; left:11%; top:48%; rotate:-24deg; }
+.floe { width:9.2%; left:81%; top:49%; rotate:17deg; }
+.spark { width:6%; left:63%; top:5%; rotate:14deg; }
 [data-game=priliv] .drift { width:10%; top:45%; left:11% }
 [data-game=priliv] .floe { width:10%; top:43%; left:80% }
 [data-game=priliv] .spark { width:7.25%; left:62%; top:4% }
@@ -102,10 +102,9 @@ nav :is(a,button):hover::after,footer a:hover::after { transform:scaleX(1) }
   top:61%; left:50%; translate:-49% -50%; transform:rotate(-10deg);
   touch-action:pan-y pinch-zoom; z-index:2;
 }
-.actor { position:absolute; width:100%; height:100%; object-fit:contain; inset:0; filter:url(#inkprint) }
+.actor { position:absolute; width:100%; height:100%; object-fit:contain; inset:0 }
 .performer:focus-visible { border-radius:50%; outline-offset:max(-4.6vw,-3.6rem) }
 [data-game=priliv] .performer { width:min(49%,84cqh); aspect-ratio:900/703; top:52%; translate:-50% -50%; transform:rotate(6deg) }
-.actor[data-scene=priliv] { filter:url(#silk) }
 .change {
   position:absolute; top:55%; translate:0 -50%;
   width:clamp(50px,5vw,100px); aspect-ratio:1;
@@ -215,7 +214,7 @@ footer .up { display:flex; align-items:center; gap:.3em }
 
 /* Players */
 dialog { padding:0; border:0; max-width:none; max-height:none; overflow:visible; background:transparent; color:var(--ink) }
-dialog::backdrop { background:#10100fda; backdrop-filter:blur(8px) }
+dialog::backdrop { background:#0b1028ed }
 .dismiss { position:absolute; right:-4.5rem; top:0 }
 #screen { height:min(92dvh,165.333vw); aspect-ratio:9/16; overflow:hidden; background:var(--ink) }
 #screen :is(iframe,video) { width:100%; height:100%; display:block; border:none }
@@ -361,9 +360,7 @@ dialog::backdrop { background:#10100fda; backdrop-filter:blur(8px) }
   .game-nav [aria-pressed=true] svg { animation:ink .4s ease-out }
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .actor { translate:var(--x,0) var(--y,0); transition:scale var(--ease),translate .22s ease-out }
-  .word { translate:calc(var(--x,0) * -.5) calc(var(--y,0) * -.4); transition:translate .22s ease-out }
-  .piece { translate:calc(var(--x,0px) * var(--depth)) calc(var(--y,0px) * var(--depth)); transition:translate .32s ease-out }
+  .actor { transition:scale var(--ease) }
   .performer:hover .actor { scale:1.04 }
   .pool { transition:transform var(--ease) }
   .hero-art:has(.performer:hover) .pool { transform:scale(.88) }

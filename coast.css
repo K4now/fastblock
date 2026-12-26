@@ -1,5 +1,5 @@
 /* The header floats above a full-bleed, layered seascape. */
-:root {
+:root, .panorama[data-view=plyuh] {
   --ink:#101831;
   --paint:#194bea;
   --sky:#87dcff;
@@ -8,11 +8,12 @@
   --mid:#128cff;
   --depth:#1249cf;
   --peak:url(assets/coast/polar.svg);
+  --shore:url(assets/coast/floes.svg);
   --sun:#ffd63a;
   --shade:#112eaf;
   --foam:#fffdee;
 }
-:root[data-game=priliv] {
+:root[data-game=priliv], .panorama[data-view=priliv] {
   --paint:#f84221;
   --sky:#ffbb61;
   --mist:#ffe790;
@@ -20,6 +21,7 @@
   --mid:#00a7bb;
   --depth:#005071;
   --peak:url(assets/coast/tropic.svg);
+  --shore:url(assets/coast/waves.svg);
   --sun:#fff6a6;
   --shade:#b92536;
 }
@@ -44,25 +46,24 @@
 .mast .game-nav button { padding:.48em .92em }
 .mast nav a[href="#crew"] { display:none }
 .panorama { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; background:linear-gradient(to bottom,var(--sky) 0%,var(--mist) 56%) }
-.panorama > * { position:absolute; background-size:100% 100%; background-repeat:no-repeat; transition:translate .42s ease-out }
-.sun { width:clamp(130px,17vw,400px); aspect-ratio:1; right:-1.3%; top:17%; background:var(--sun); border-radius:50%; translate:calc(var(--dx,0px)*.4) 0 }
-.clouds { top:7%; height:43%; width:104%; left:-2%; background-image:url(assets/coast/clouds.svg); translate:var(--dx,0px) var(--dy,0px) }
-.horizon { width:102%; left:-1%; bottom:42%; height:34%; background-image:var(--peak); translate:calc(var(--dx,0px)*-.43) 0 }
+.panorama > * { position:absolute; background-size:100% 100%; background-repeat:no-repeat }
+.sun { width:clamp(130px,17vw,400px); aspect-ratio:1; right:-1.3%; top:17%; background:var(--sun); border-radius:50% }
+.clouds { top:7%; height:43%; width:104%; left:-2%; background-image:url(assets/coast/clouds.svg) }
+.horizon { width:102%; left:-1%; bottom:42%; height:34%; background-image:var(--peak) }
 .lagoon { bottom:0; width:100%; height:42.4%; background-image:url(assets/coast/water.svg), linear-gradient(var(--surface) 0%,var(--mid) 36%,var(--depth) 70%) }
-.shore { width:104%; left:-2%; top:60%; height:18%; translate:calc(var(--dx,0px)*-1.6) calc(var(--dy,0px)*-.35); background-image:url(assets/coast/floes.svg) }
-[data-game=priliv] .shore { background-image:url(assets/coast/waves.svg) }
-.wash { z-index:0; overflow:hidden }
-.wash > .panorama { z-index:0 }
+.shore { width:104%; left:-2%; top:60%; height:18%; background-image:var(--shore) }
+.panorama.panning :is(.sun,.horizon,.shore) {will-change:translate}
 .stage,.poster-bottom { z-index:1 }
 .poster-bottom { position:relative; color:#fff }
 .hero-art { top:51%; height:min(96%,60vw); width:min(80%,138svh) }
-.word { top:6%; width:100%; height:51%; transform:rotate(-4deg) skewX(-5deg); filter:drop-shadow(.15cqw 1cqw 0 var(--shade)) drop-shadow(0 .48cqw 0 #162f701e) }
+.word { top:6%; width:100%; height:51%; transform:rotate(-4deg) skewX(-5deg); filter:drop-shadow(.15cqw 1cqw 0 var(--shade)) }
 .letters { stroke:var(--foam); stroke-width:11; paint-order:stroke fill; stroke-linejoin:round }
 :root:is(:lang(pt),:lang(fr))[data-game=priliv] .word { top:12%; height:46% }
-.performer { width:min(58%,96cqh); top:61%; transform:rotate(-11deg); filter:drop-shadow(.35cqw .85cqw 0 #1733a133) }
+.performer { width:min(58%,96cqh); top:61%; transform:rotate(-11deg) }
+.sprite { position:absolute; inset:0; filter:drop-shadow(.35cqw .85cqw 0 #1733a133) }
 [data-game=priliv] .performer { top:55%; width:min(57%,89cqh) }
 .piece { filter:drop-shadow(0 .44cqw 0 #10183144); min-width:38px }
-.piece img { filter:drop-shadow(0 -2px 0 white) drop-shadow(2px 1px 0 white) drop-shadow(-2px 1px 0 white) }
+.piece img { filter:drop-shadow(-1.5px -1.5px 0 white) drop-shadow(1.5px 1.5px 0 white) }
 .drift { left:7%; width:13%; top:46% }
 .floe { left:81%; width:11%; top:49% }
 .spark { left:66%; top:5%; width:7.8% }
@@ -234,12 +235,13 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .panorama .clouds {animation:drift 18s ease-in-out infinite alternate}
-  .panorama .shore {animation:float 3s ease-in-out infinite alternate}
+  .panorama .shore {animation:swell 3s ease-in-out infinite alternate}
+  @keyframes swell {from{transform:translateY(-3px)}to{transform:translateY(4px)}}
   .piece.drift img {animation:float 2.7s ease-in-out -.55s infinite alternate}
   .piece.floe img {animation:float 2.5s ease-in-out -1.6s infinite alternate}
   .piece.spark img {animation:glow 2.8s ease-in-out infinite alternate}
   .dive svg {animation:float 1.5s ease-in-out infinite alternate}
-  .actor:not([data-moving]) {animation:bob 2.4s ease-in-out infinite alternate}
+  .sprite {animation:bob 2.4s ease-in-out infinite alternate}
   @keyframes float {from{translate:0 -3px}to{translate:0 4px}}
   @keyframes drift {from{transform:translateX(-1%)}to{transform:translateX(1.6%)}}
   @keyframes glow {to{transform:rotate(12deg) scale(1.06)}}
@@ -261,9 +263,9 @@
     url(assets/coast/reef_kelp.svg) 102% 119% / 12% auto, url(assets/coast/refract.svg) center / 100% 100%;
   background-repeat:no-repeat;
 }
-.reef img {position:absolute;width:8%;top:7%;left:29%;translate:var(--swim,0) 0;rotate:7deg}
+.reef img {position:absolute;width:8%;top:7%;left:29%;rotate:7deg}
 .reef img:nth-child(2) {top:81%;left:35%;width:5.7%;rotate:-18deg}
-.reef img:nth-child(3) {left:auto;top:48%;right:1%;width:6%;rotate:12deg;translate:0 calc(var(--swim,0px) * -.5)}
+.reef img:nth-child(3) {left:auto;top:48%;right:1%;width:6%;rotate:12deg}
 #trial .task h2 svg {color:var(--flash)}
 #trial .task p {font-weight:550}
 #trial .selector [aria-pressed=true] {color:var(--flash)}
@@ -300,7 +302,7 @@
   #download-dialog h2 {font-size:1.9rem}
 }
 @media(max-width:740px) {
-  .reef img {width:13%;top:8%;left:6%;translate:calc(var(--swim,0px)*.34) 0}
+  .reef img {width:13%;top:8%;left:6%}
   .reef img:nth-child(2) {width:10%;top:37%;left:auto;right:-1%}
   .reef img:nth-child(3) {width:11%;top:67%;right:auto;left:0}
   #trial .reef {background-size:16% auto,0,10% auto,15% auto,11% auto,100% 100%}
@@ -360,3 +362,22 @@
   .shoal img:nth-child(2n) {animation-delay:-.76s}
   .shoal img:nth-child(3n) {animation-delay:-1.5s}
 }
+
+/* The strip and fish follow their section without a scroll handler. */
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .strip {view-timeline-name:--strip}
+    .roll {animation:roll-by linear both;animation-timeline:--strip}
+    .reef {view-timeline-name:--reef}
+    .reef img {animation:swim-by linear both;animation-timeline:--reef}
+    .reef img:nth-child(3) {animation-name:surface}
+    @keyframes roll-by {from{transform:translateX(0)}to{transform:translateX(-32vw)}}
+    @keyframes swim-by {from{transform:translateX(-12vw)}to{transform:translateX(12vw)}}
+    @keyframes surface {from{transform:translateY(6vw)}to{transform:translateY(-6vw)}}
+    @media(max-width:740px) {
+      .reef img:nth-child(-n+2) {animation-name:swim-near}
+      @keyframes swim-near {from{transform:translateX(-4vw)}to{transform:translateX(4vw)}}
+    }
+  }
+}
+.resting *, .panorama[data-view] > *, body:has(dialog[open]) main * {animation-play-state:paused !important}

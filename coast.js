@@ -101,9 +101,9 @@
   // Short-lived rings form a wake when the pointer skims the water.
   let previous = 0;
   function ripple(event) {
-    if (reducedMotion.matches || event.target.closest('button,a,select')) return;
+    if (reducedMotion.matches || event.pointerType !== 'mouse' && event.type === 'pointermove') return;
     const now = performance.now();
-    if (now - previous < 92) return;
+    if (now - previous < 140 || event.target.closest('button,a,select')) return;
     const rect = poster.getBoundingClientRect();
     if ((event.clientY-rect.y)/rect.height < .58) return;
     previous = now;
@@ -117,20 +117,4 @@
   }
   poster.addEventListener('pointermove',ripple);
   poster.addEventListener('pointerdown',ripple);
-  const reef = $('.reef');
-  let frame;
-  function depth() {
-    frame = null;
-    if (reducedMotion.matches) return;
-    const box = reef.getBoundingClientRect();
-    if (box.top > innerHeight || box.bottom < 0) return;
-    const progress = (innerHeight - box.top)/(innerHeight + box.height) - .5;
-    reef.style.setProperty('--swim', (progress * 24).toFixed(2)+'vw');
-  }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(depth);
-  }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  schedule();
 })();

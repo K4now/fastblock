@@ -59,7 +59,6 @@
 
   // One short strip follows the reader instead of running an endless ticker.
   const roll = $('.roll');
-  const strip = $('.strip');
   const updateStrip = () => {
     const segment = roll.querySelector('[data-scene]:not([hidden])');
     for (const copy of roll.querySelectorAll('.repeat')) copy.remove();
@@ -71,20 +70,6 @@
     }
   };
   updateStrip();
-  let tick;
-  function follow() {
-    tick = null;
-    const rect = strip.getBoundingClientRect();
-    if (rect.top > innerHeight || rect.bottom < 0 || reducedMotion.matches) return;
-    const distance = (innerHeight - rect.top) / (innerHeight + rect.height);
-    roll.style.transform = 'translateX(' + (-32 * distance) + 'vw)';
-  }
-  function queue() {
-    if (!tick) tick = requestAnimationFrame(follow);
-  }
-  window.addEventListener('scroll', queue, {passive:true});
-  window.addEventListener('resize', queue);
-  queue();
 
   const trial = $('#trial');
   const grid = $('#grid');
@@ -185,11 +170,28 @@
     pic.animate(frames.map(transform=>({transform})), {duration:big?610:400, easing:'ease-out'});
   }
   function show(index) {
+    // Resize once. Move the four panels from their previous bounds on the compositor.
+    const before = !reducedMotion.matches && cast.map(card => card.getBoundingClientRect());
     active=(index + cast.length) % cast.length;
     cast.forEach((card,i) => {
       card.querySelector('h3 button').setAttribute('aria-expanded', String(i===active));
       card.querySelector('.bio').inert = i!==active;
     });
+    if (before) {
+      for (const card of cast) card.getAnimations().forEach(animation => animation.cancel());
+      const after = cast.map(card => card.getBoundingClientRect());
+      cast.forEach((card,i) => {
+        const a = before[i], b = after[i];
+        const from = 'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+        const timing = {duration:380,easing:'cubic-bezier(.25,.78,.28,1)'};
+        card.animate([{transform:from},{transform:'none'}],timing);
+        if (Math.abs(a.width-b.width) > 1 || Math.abs(a.height-b.height) > 1) {
+          for (const child of card.querySelectorAll('h3,.portrait')) {
+            child.animate([{opacity:0},{opacity:1}],{duration:200,delay:125,fill:'backwards'});
+          }
+        }
+      });
+    }
     cue('roll');
   }
   cast.forEach((card,i) => {

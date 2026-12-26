@@ -89,7 +89,7 @@ for (const trailer of document.querySelectorAll('[data-trailer]')) {
     const clip = document.createElement('video');
     clip.muted = true;
     clip.playsInline = true;
-    clip.src = thumbnail.querySelector('img').src.replace(/\.webp$/, '.mp4');
+    clip.src = thumbnail.querySelector('img').src.replace(/-thumb\.webp$/, '.mp4');
     clip.onplaying = () => clip.classList.add('ready');
     thumbnail.prepend(clip);
     clip.play().catch(() => clip.remove());
@@ -114,28 +114,45 @@ function updateReplay() {
   replay.setAttribute('aria-label', tr(labels[icon]));
 }
 function playClip() {
+  prepareExample();
   example.play().catch(updateReplay);
 }
 replay.addEventListener('click', () => example.paused ? playClip() : example.pause());
 for (const type of ['play','pause','ended','emptied']) example.addEventListener(type, updateReplay);
 
-function showClip(rule) {
-  const path = 'video/' + rule.dataset.clip;
+let exampleVisible = false;
+let nearGuide = false;
+let selectedClip = $('.rule-list:not([hidden]) details[open]').dataset.clip;
+let previewPending = true;
+function prepareExample() {
+  const path = 'video/' + selectedClip;
+  if (example.getAttribute('src') === path + '.mp4') return;
   example.poster = path + '.webp';
   example.src = path + '.mp4';
+}
+new IntersectionObserver(([entry]) => {
+  nearGuide = entry.isIntersecting;
+  if (nearGuide) prepareExample();
+}, {rootMargin:'600px 0px'}).observe(example);
+
+function showClip(rule, requested = false) {
+  selectedClip = rule.dataset.clip;
+  // A tap on a lower rule can scroll the video out of view and back again.
+  if (requested) previewPending = true;
+  if (nearGuide || requested) prepareExample();
   example.setAttribute('aria-label', rule.querySelector('summary').textContent);
-  const rect = example.getBoundingClientRect();
-  if (!reducedMotion.matches && rect.top < innerHeight && rect.bottom > 0) playClip();
+  if (!reducedMotion.matches && (requested || exampleVisible)) playClip();
 }
 for (const rule of document.querySelectorAll('[data-clip]')) {
   rule.querySelector('summary').addEventListener('click', event => {
     if (rule.open) return;
     event.preventDefault();
+    const above = example.getBoundingClientRect().top < -12;
     for (const other of rule.parentElement.children) other.open = (other === rule);
-    if (example.getBoundingClientRect().top < -12) {
+    if (above) {
       example.scrollIntoView({block: 'nearest'});
     }
-    showClip(rule);
+    showClip(rule, true);
   });
 }
 document.addEventListener('localechange', () => {
@@ -169,6 +186,10 @@ function perform() {
   const pose = img.src;
   const motion = new Image();
   img.dataset.moving = 'true';
+  // Respond on the first frame even over a slow connection.
+  img.animate([{transform:'none'}, {transform:'translateY(3%) scale(1.05,.93)',offset:.33},
+    {transform:'translateY(-3%) scale(.98,1.04)',offset:.7}, {transform:'none'}],
+    {duration:280,easing:'ease-out'});
   const reset = () => {
     img.src = pose;
     delete img.dataset.moving;
@@ -176,16 +197,16 @@ function perform() {
   motion.onerror = reset;
   motion.onload = () => {
     if (root.dataset.game !== game || reducedMotion.matches) return reset();
-    img.src = motion.src;
     const duration = game === 'plyuh' ? 1220 : 970;
-    setTimeout(reset, duration);
     scatter(duration);
+    img.src = motion.src;
+    setTimeout(reset, duration);
     $('.traces g[data-scene]:not([hidden]) .pool').animate(
       [{scale:'1'}, {scale:'1.22 1.12', offset:.46}, {scale:'.84', offset:.8}, {scale:'1'}],
       {duration, easing:'ease-in-out'}
     );
   };
-  motion.src = 'assets/action/' + game + '-move.webp';
+  motion.src = 'assets/action/' + game + '-move.webp?v=2';
 }
 
 function scatter(duration) {
@@ -204,7 +225,6 @@ function scatter(duration) {
 
 function changeArt(game) {
   root.dataset.game = game;
-  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--sky').trim();
   for (const part of sceneItems) part.toggleAttribute('hidden', part.dataset.scene !== game);
   for (const item of navItems) {
     item.setAttribute('aria-pressed', String((item.dataset.guide || item.dataset.select) === game));
@@ -223,12 +243,11 @@ function changeArt(game) {
     }
   }
   document.dispatchEvent(new CustomEvent('gamechange', {detail:{game}}));
+  $('meta[name="theme-color"]').content = game === 'plyuh' ? '#87dcff' : '#ffbb61';
 }
 
-// Drop the old character through the hole. The next paper colour spreads
-// out from the same point while the controls stay live.
+// Only the previous landscape fades. The new one is already underneath it.
 function submerge(game) {
-  for (const old of document.querySelectorAll('.leaving,.wash')) old.remove();
   const outgoing = $('.actor:not([hidden])');
   const frame = getComputedStyle(actor);
   const cutout = document.createElement('img');
@@ -236,40 +255,22 @@ function submerge(game) {
   cutout.className = 'leaving';
   cutout.alt = '';
   for (const key of ['width','height','left','top','translate','transform']) cutout.style[key] = frame[key];
-  cutout.style.filter = getComputedStyle(outgoing).filter;
-  art.append(cutout);
   const pool = $('.traces [data-scene]:not([hidden]) .pool').getBoundingClientRect();
-  const bounds = poster.getBoundingClientRect();
-  const poolY = pool.y + pool.height/2;
-  const target = poolY - art.getBoundingClientRect().top;
-  const surface = document.createElement('div');
-  surface.className = 'wash';
-  surface.style.backgroundColor = getComputedStyle(poster).backgroundColor;
-  const view = $('.panorama');
-  const snapshot = view.cloneNode(true);
-  for (const name of ['--sky','--mist','--sun','--peak','--surface','--mid','--depth']) {
-    snapshot.style.setProperty(name, getComputedStyle(view).getPropertyValue(name));
-  }
-  snapshot.lastElementChild.style.backgroundImage = getComputedStyle(view.lastElementChild).backgroundImage;
-  surface.append(snapshot);
-  poster.append(surface);
+  const travel = pool.y + pool.height/2 - art.getBoundingClientRect().top - parseFloat(frame.top);
+  const snapshot = panorama.cloneNode(true);
+  snapshot.classList.remove('panning');
+  snapshot.dataset.view = root.dataset.game;
+
+  for (const old of poster.querySelectorAll('.leaving,.panorama[data-view]')) old.remove();
+  art.append(cutout);
+  panorama.after(snapshot);
   changeArt(game);
-  const wash = document.createElement('div');
-  wash.className = 'wash';
-  wash.style.backgroundColor = getComputedStyle(poster).backgroundColor;
-  wash.append($('.panorama').cloneNode(true));
-  poster.append(wash);
-  const center = ' at 50% ' + (poolY - bounds.y) + 'px)';
-  const wipe = wash.animate([
-    {clipPath:'ellipse(0% 0%' + center},
-    {clipPath:'ellipse(18% 6%' + center,offset:.24},
-    {clipPath:'ellipse(115% 140%' + center}
-  ],{duration:630,easing:'cubic-bezier(.58,.13,.22,1)',fill:'forwards'});
-  wipe.onfinish = () => { surface.remove(); wash.remove(); };
+  snapshot.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in-out'})
+    .onfinish = () => snapshot.remove();
   cutout.animate([
-    {top:cutout.style.top, scale:1, rotate:'0deg'},
-    {top:target+'px', scale:.1, rotate:'55deg',opacity:0}
-  ],{duration:220,easing:'cubic-bezier(.45,.02,.73,.68)',fill:'forwards'}).onfinish = () => cutout.remove();
+    {transform:cutout.style.transform,opacity:1},
+    {transform:'translateY('+travel+'px) rotate(55deg) scale(.1)',opacity:0}
+  ],{duration:220,easing:'cubic-bezier(.45,.02,.73,.68)'}).onfinish = () => cutout.remove();
 }
 
 function selectGame(game, direction = 1, fromGuide = false) {
@@ -282,15 +283,12 @@ function selectGame(game, direction = 1, fromGuide = false) {
     $('.rules').animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],timing);
     return;
   }
-  const glyphs = [...document.querySelectorAll('.word:not([hidden]) .letters path')];
-  if (direction === -1) glyphs.reverse();
-  glyphs.forEach((path,index) => {
-    path.animate([
-      {transform:'translateY(45%) rotate(' + (direction*7) + 'deg)',opacity:0},
-      {transform:'translateY(-3%) rotate(-1deg)',opacity:1,offset:.71},
-      {transform:'none',opacity:1}
-    ], {...timing,delay:index*30,fill:'backwards'});
-  });
+  const word = $('.word:not([hidden])');
+  word.animate([
+    {transform:'translateY(28%) rotate('+(direction*6)+'deg) skewX(-5deg)',opacity:0},
+    {transform:'translateY(-3%) rotate(-5deg) skewX(-5deg)',opacity:1,offset:.71},
+    {transform:'rotate(-4deg) skewX(-5deg)',opacity:1}
+  ],timing);
   $('.actor:not([hidden])').animate([
     {transform:'translateY(38%) rotate(' + (direction*32) + 'deg) scale(.13)',opacity:0},
     {transform:'translateY(-5%) rotate(-4deg) scale(1.05)',opacity:1,offset:.72},
@@ -348,26 +346,55 @@ stage.addEventListener('pointerup', event => {
 stage.addEventListener('pointercancel', () => { slideStart = null; });
 const poster = $('.cover');
 const art = $('.hero-art');
-function tilt(x,y) {
-  poster.style.setProperty('--dx', x.toFixed(2) + 'px');
-  poster.style.setProperty('--dy', y.toFixed(2) + 'px');
-  art.style.setProperty('--x', x.toFixed(2) + 'px');
-  art.style.setProperty('--y', y.toFixed(2) + 'px');
+const panorama = $('.panorama');
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('resting',!entry.isIntersecting);
+});
+visibility.observe(poster);
+visibility.observe($('.shoal'));
+
+// Keep pointer motion local to the moving layers. Batch input and stop at rest.
+const hover = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+const layers = [
+  ['.sun',.4,0],['.clouds',1,1],['.horizon',-.43,0],['.shore',-1.6,-.35],
+  ['.sprite',1,1],['.word',-.5,-.4],['.drift',1.55,1.55],['.floe',1.9,1.9],['.spark',.86,.86]
+].flatMap(([selector,x,y]) => [...poster.querySelectorAll(selector)].map(el => ({el,x,y})));
+let tx = 0, ty = 0, px = 0, py = 0, tiltFrame;
+function tilt() {
+  tiltFrame = null;
+  const resting = !hover.matches || poster.classList.contains('resting') || document.querySelector('dialog[open]');
+  if (resting) tx = ty = 0;
+  const done = resting || Math.abs(tx-px) + Math.abs(ty-py) < .1;
+  px = done ? tx : px + (tx-px)*.21;
+  py = done ? ty : py + (ty-py)*.21;
+  for (const layer of layers) {
+    layer.el.style.translate = !px && !py ? '' : (px*layer.x).toFixed(2)+'px '+(py*layer.y).toFixed(2)+'px';
+  }
+  if (!done) tiltFrame = requestAnimationFrame(tilt);
+  else panorama.classList.remove('panning');
+}
+function aim(x,y) {
+  tx=x; ty=y;
+  if (!tiltFrame) {
+    panorama.classList.add('panning');
+    tiltFrame = requestAnimationFrame(tilt);
+  }
 }
 poster.addEventListener('pointermove', event => {
-  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
-  tilt((event.clientX / innerWidth - .5) * 18, (event.clientY / innerHeight - .5) * 12);
+  if (!hover.matches || event.pointerType !== 'mouse') return;
+  aim((event.clientX / innerWidth - .5) * 18, (event.clientY / innerHeight - .5) * 12);
 });
-poster.addEventListener('pointerleave', () => tilt(0,0));
+poster.addEventListener('pointerleave', () => { if (tx || ty) aim(0,0); });
+hover.addEventListener('change', () => aim(0,0));
 
 // Preview one move the first time the board is visible.
-let previewed = false;
+example.addEventListener('playing', () => { previewPending = false; });
 const observer = new IntersectionObserver(([entry]) => {
-  if (entry.intersectionRatio < .4) {
+  exampleVisible = entry.intersectionRatio >= .4;
+  if (!exampleVisible) {
     example.pause();
-  } else if (!previewed && !document.querySelector('dialog[open]')) {
-    previewed = true;
-    if (!reducedMotion.matches && !example.currentTime) playClip();
+  } else if (previewPending && !document.querySelector('dialog[open]')) {
+    if (!reducedMotion.matches && example.paused && !example.currentTime) playClip();
   }
 }, {threshold: [.4]});
 observer.observe(example);

@@ -21,7 +21,6 @@
 .sound span:nth-child(2n) { animation-delay:-.25s }
 .sound span:nth-child(3n) { animation-delay:-.4s }
 @keyframes beat { to { scale:1 .38 } }
-.wash { position:absolute; inset:0; pointer-events:none; z-index:-1 }
 .leaving { position:absolute; z-index:2; pointer-events:none; object-fit:contain }
 .cover { isolation:isolate; overflow:clip }
 @media(min-width:1650px) { .mast nav a[href="#crew"] { display:block } }
@@ -80,8 +79,8 @@
   padding:clamp(5rem,9vw,13rem) 9vw clamp(4.5rem,8vw,11rem) 7vw;
 }
 #trial::before,.cast::after,.endmark::after {
-  content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/paper.svg);
-  mix-blend-mode:multiply; opacity:.2; z-index:2
+  content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/paper.png);
+  opacity:.2; z-index:2
 }
 #trial[data-level=priliv] { --field:#183978; --groove:#102963; --tile:#2861a8; --ground:#ffad98 }
 .task { grid-area:task; align-self:end }
@@ -169,7 +168,7 @@
   --bg:#c7ef69;
   background:var(--bg); position:relative;
   flex:1 1 0; overflow:hidden;
-  transition:flex-grow .62s cubic-bezier(.68,.02,.22,.98);
+  transform-origin:top left;
 }
 [data-color=lilac] {--bg:#c6aafb}
 [data-color=gold] {--bg:#ffda50}
@@ -177,7 +176,7 @@
 .cast + .cast {border-left:2px solid}
 .cast:has([aria-expanded=true]) {flex-grow:3.1}
 .cast h3 { margin:0; text-align:center; font-size:clamp(1rem,1.72vw,2.4rem); line-height:.97; font-weight:690; letter-spacing:-.05em }
-.cast h3 button { position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:0 6%; padding-top:clamp(2rem,4vw,5rem); z-index:3; transition:font-size .5s ease }
+.cast h3 button { position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:0 6%; padding-top:clamp(2rem,4vw,5rem); z-index:3 }
 .cast [aria-expanded=true] {font-size:clamp(2.8rem,4.78vw,6.8rem); font-weight:740; letter-spacing:-.045em; white-space:nowrap; padding-top:clamp(2.1rem,3vw,4rem) }
 .cast h3 button:focus-visible {outline-offset:-10px}
 .cast [aria-expanded=false]::after {
@@ -186,7 +185,7 @@
   background:linear-gradient(currentColor,currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor,currentColor) center / 2.5px 100% no-repeat;
   transition:rotate .4s ease;
 }
-.portrait { position:absolute; inset:21% auto auto 50%; width:max(29vw,320px); height:58%; translate:-50%; transition:width .6s ease,rotate .55s ease,top .5s ease,height .55s ease; rotate:-9deg }
+.portrait { position:absolute; inset:21% auto auto 50%; width:max(29vw,320px); height:58%; translate:-50%; transition:rotate .38s ease,transform .38s ease; rotate:-9deg }
 .portrait::before {
   content:""; position:absolute; inset:7% 29% 1%; z-index:-1;
   background:var(--paper); clip-path:polygon(48% 0,58% 16%,78% 2%,76% 21%,96% 17%,89% 36%,100% 47%,87% 57%,97% 78%,74% 76%,72% 95%,55% 83%,44% 100%,34% 81%,12% 89%,18% 68%,0 60%,15% 47%,0 31%,22% 29%,16% 11%,36% 17%);
@@ -204,7 +203,7 @@
   transform:translateY(12px); font-size:var(--small);
 }
 .cast:has([aria-expanded=true]) .bio {
-  visibility:visible; opacity:1; transform:none; transition:opacity .28s .32s,transform .28s .32s;
+  visibility:visible; opacity:1; transform:none; transition:opacity .24s .18s,transform .24s .18s;
 }
 .bio p { font-size:clamp(1rem,1.38vw,1.75rem); line-height:1.3; letter-spacing:-.026em; max-width:32ch; text-wrap:balance }
 .react { font-weight:580; letter-spacing:-.025em; border-color:currentColor }
@@ -212,7 +211,7 @@
 [data-who=king] .react svg {rotate:-45deg}
 @media(hover:hover) {
   .cast:hover [aria-expanded=false]::after { rotate:90deg }
-  .cast:hover:has([aria-expanded=false]) .portrait { rotate:0deg; top:18% }
+  .cast:hover:has([aria-expanded=false]) .portrait { rotate:0deg; transform:translateY(-5%) }
 }
 
 /* End with the studio mark at the scale of the game titles. */

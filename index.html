@@ -13,16 +13,17 @@
   <meta property="og:title" content="Плюх! и Прилив! — FastBlock">
   <meta property="og:description" content="Один свайп на всю стаю или три в ряд на рифе? Решите две задачи и соберите все шесть наклеек.">
   <link rel="icon" href="assets/fastblock.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="story.css">
-  <link rel="stylesheet" href="coast.css">
+  <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="story.css?v=2">
+  <link rel="stylesheet" href="coast.css?v=2">
   <script defer src="languages.js"></script>
   <script defer src="language.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
   <script defer src="puzzle.js"></script>
   <script defer src="board.js"></script>
-  <script defer src="story.js"></script>
-  <script defer src="coast.js"></script>
+  <script defer src="story.js?v=2"></script>
+  <script defer src="coast.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,20 +38,6 @@
     <symbol id="forward" viewBox="0 0 32 32"><path d="M2 16h27M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
     <symbol id="mark" viewBox="0 0 48 36"><path fill="currentColor" d="M1 33 11 3h10L11 33Zm14 0L25 3h10L25 33ZM39 4l9 0-5.3 16H33z"/></symbol>
     <symbol id="freeline" viewBox="0 0 131 44" preserveAspectRatio="none"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M100 6C70-2 2 6 3 26c2 20 124 17 125-3C130 7 87 2 68 4"/></symbol>
-    <filter id="inkprint" color-interpolation-filters="sRGB" x="-4%" y="-4%" width="108%" height="108%">
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues=".045 .045 .05 .07 .12 .19 .42 .73 .95 1 1"/>
-        <feFuncG type="table" tableValues=".055 .055 .06 .07 .09 .14 .35 .6 .94 .98 .99"/>
-        <feFuncB type="table" tableValues=".065 .09 .115 .13 .14 .15 .19 .27 .69 .97 .99"/>
-      </feComponentTransfer>
-    </filter>
-    <filter id="silk" color-interpolation-filters="sRGB" x="-4%" y="-4%" width="108%" height="108%">
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues=".04 .05 .13 .22 .42 .75 1 1"/>
-        <feFuncG type="table" tableValues=".06 .08 .15 .34 .49 .65 .91 1"/>
-        <feFuncB type="table" tableValues=".1 .12 .17 .45 .74 .96 1 1"/>
-      </feComponentTransfer>
-    </filter>
   </svg>
 
   <a class="skip" href="#games">Перейти к играм</a>
@@ -163,8 +150,10 @@
             <button class="piece spark" aria-label="Позвать рыбку"><img alt="" src="assets/pieces/sun.svg"></button>
           </div>
           <button class="performer" type="button" aria-label="Подбросить пингвинёнка">
-            <img class="actor" data-scene="plyuh" alt="" width="1120" height="1050" src="assets/action/plyuh.webp" fetchpriority="high" draggable="false">
-            <img class="actor" data-scene="priliv" alt="" width="900" height="703" src="assets/action/priliv.webp" draggable="false" hidden>
+            <span class="sprite">
+              <img class="actor" data-scene="plyuh" alt="" width="1120" height="1050" src="assets/action/plyuh.webp?v=2" fetchpriority="high" draggable="false">
+              <img class="actor" data-scene="priliv" alt="" width="900" height="703" src="assets/action/priliv.webp?v=2" draggable="false" hidden>
+            </span>
           </button>
         </div>
         <button class="change prev" aria-label="Предыдущая игра"><svg aria-hidden="true"><use href="#forward"/></svg></button>
@@ -182,7 +171,7 @@
             <svg aria-hidden="true"><use href="#forward"/></svg>
           </a>
           <button class="trailer" data-trailer="plyuh" aria-label="Трейлер «Плюх!», 24 секунды" aria-haspopup="dialog">
-            <span class="preview"><img src="video/plyuh-flock.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="preview"><img src="video/plyuh-flock-thumb.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
             <span>Трейлер<small>00:24</small></span>
           </button>
         </article>
@@ -197,7 +186,7 @@
             <svg aria-hidden="true"><use href="#forward"/></svg>
           </a>
           <button class="trailer" data-trailer="priliv" aria-label="Трейлер «Прилив!», 24 секунды" aria-haspopup="dialog">
-            <span class="preview"><img src="video/priliv-match.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="preview"><img src="video/priliv-match-thumb.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
             <span>Трейлер<small>00:24</small></span>
           </button>
         </article>
@@ -279,7 +268,7 @@
         <div class="lineup">
           <article class="cast" data-color="lime" data-who="flock">
             <h3><button aria-expanded="true" aria-controls="flock-info">Пингвинята</button></h3>
-            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/flock.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div class="portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/cast/flock.webp" alt="" draggable="false" width="640" height="420"></div>
             <div id="flock-info" class="bio">
               <p>Едут все разом. Чтобы один остановился у проруби, поставьте другого на его пути.</p>
               <button class="react">Подпрыгнуть<svg aria-hidden="true"><use href="#forward"/></svg></button>
@@ -287,7 +276,7 @@
           </article>
           <article class="cast" data-color="lilac" data-who="crab">
             <h3><button aria-expanded="false" aria-controls="crab-info">Краб</button></h3>
-            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/crab-watch.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div class="portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/cast/crab-watch.webp" alt="" draggable="false" width="640" height="420"></div>
             <div id="crab-info" class="bio" inert>
               <p>Ходит по льду вслед за стаей. Красные следы подскажут, куда краб шагнёт в следующий раз.</p>
               <button class="react">Щёлкнуть клешнями<svg aria-hidden="true"><use href="#forward"/></svg></button>
@@ -295,7 +284,7 @@
           </article>
           <article class="cast" data-color="gold" data-who="whale">
             <h3><button aria-expanded="false" aria-controls="whale-info">Китёнок</button></h3>
-            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/captain.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div class="portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/cast/captain.webp" alt="" draggable="false" width="640" height="420"></div>
             <div id="whale-info" class="bio" inert>
               <p id="costume" aria-live="polite">Капитанская фуражка открывается за 60 звёзд. Что ещё есть в гардеробе?</p>
               <button class="react">Сменить наряд<svg aria-hidden="true"><use href="#again"/></svg></button>
@@ -303,7 +292,7 @@
           </article>
           <article class="cast" data-color="water" data-who="king">
             <h3><button aria-expanded="false" aria-controls="king-info">Король Клешня</button></h3>
-            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/king.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div class="portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/cast/king.webp" alt="" draggable="false" width="640" height="420"></div>
             <div id="king-info" class="bio" inert>
               <p>Встречайте на 25-м уровне. Чтобы отобрать корону, собирайте фишки, показанные у шкалы здоровья.</p>
               <button class="react">Оглушить короля<svg aria-hidden="true"><use href="#forward"/></svg></button>
@@ -320,7 +309,7 @@
         </div>
         <div class="lesson">
           <div class="board">
-            <video id="example" preload="none" muted playsinline width="720" height="720" poster="video/plyuh-flock.webp" src="video/plyuh-flock.mp4" aria-label="Как пингвинята скользят по льду"></video>
+            <video id="example" preload="none" muted playsinline width="720" height="720" aria-label="Как пингвинята скользят по льду"></video>
             <button type="button" id="replay" class="round" aria-label="Показать ход"><svg aria-hidden="true"><use href="#play"/></svg></button>
           </div>
           <div class="rules">
@@ -388,7 +377,7 @@
         </div>
       </section>
 
-      <div class="shoal" aria-hidden="true">
+      <div class="shoal resting" aria-hidden="true">
         <img src="assets/coast/reef_seal.svg" alt="" loading="lazy">
         <img src="assets/coast/reef_penguin.svg" alt="" loading="lazy">
         <img src="assets/coast/reef_orca.svg" alt="" loading="lazy">
