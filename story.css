@@ -1,0 +1,337 @@
+/* Navigation, sound and the transition through the ice. */
+.game-nav [aria-pressed=false] svg { visibility:hidden }
+.mast { gap:1.55vw }
+.mast nav { gap:1.65vw }
+.mast nav a:is([href="#crew"],[href="#faq"]) { display:none }
+.mast .game-nav { left:46% }
+.sound {
+  display:flex; align-items:center; justify-content:center; gap:3px;
+  position:relative; width:44px; height:44px; flex:none;
+}
+.sound span { width:2.5px; height:13px; background:currentColor; border-radius:3px }
+.sound span:nth-child(2) {height:23px}
+.sound span:nth-child(3) {height:17px}
+.sound span:nth-child(4) {height:25px}
+.sound[aria-pressed=false]::after {
+  content:""; position:absolute; width:35px; height:2px; background:var(--ink);
+  transform:rotate(-43deg); box-shadow:0 0 0 2px var(--paper);
+}
+.sound[aria-pressed=true] { color:var(--paint) }
+.sound[aria-pressed=true] span { animation:beat .48s ease-in-out infinite alternate }
+.sound span:nth-child(2n) { animation-delay:-.25s }
+.sound span:nth-child(3n) { animation-delay:-.4s }
+@keyframes beat { to { scale:1 .38 } }
+.wash { position:absolute; inset:0; pointer-events:none; z-index:-1 }
+.leaving { position:absolute; z-index:2; pointer-events:none; object-fit:contain }
+.cover { isolation:isolate; overflow:clip }
+@media(min-width:1650px) { .mast nav a[href="#crew"] { display:block } }
+@media(min-width:901px) and (max-width:1270px) {
+  .mast .game-nav {left:42%}
+  .mast nav a[href="#guide"] {display:none}
+}
+@media(min-width:901px) and (max-width:990px) { .mast .game-nav {left:39%} }
+@media(max-width:900px) {
+  .mast { gap:.7rem }
+  .mast nav a:is([href="#crew"],[href="#faq"]) { display:block }
+  .sound { margin-left:auto }
+  .android { margin-left:0 }
+  .mast .game-nav { left:44% }
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:555px) {
+  .mast {grid-template-columns:1fr auto auto auto; column-gap:.48rem; row-gap:clamp(.65rem,2svh,1.5rem)}
+  .mast .game-nav {left:auto}
+  .sound { margin:0; width:35px; scale:.9 }
+}
+@media(max-width:365px) {
+  .mast { column-gap:.2rem }
+  .mast .brand {font-size:1.2rem}
+  .sound {width:30px;scale:.78}
+  .android {padding-inline:.72em}
+}
+@media(max-width:555px) and (max-height:635px) { .mast {row-gap:.3rem} }
+@media(orientation:landscape) and (max-width:720px) and (min-width:556px) {
+  .mast {gap:.4rem}
+  .mast .game-nav {left:43%}
+  .game-nav button {padding-inline:.82em}
+  .sound {width:30px; scale:.82}
+}
+@media(orientation:landscape) and (max-width:625px) and (min-width:556px) {
+  .mast .game-nav {left:42.5%}
+  .sound {width:24px}
+  .android {padding-inline:.7em}
+}
+/* Two short levels */
+.strip {
+  background:var(--ink); color:var(--paper); overflow:hidden;
+  font-size:clamp(2rem,4.7vw,7.25rem); font-weight:740;
+  line-height:1; text-transform:uppercase; letter-spacing:-.05em;
+  padding:.34em 0; white-space:nowrap; user-select:none;
+}
+.roll,.roll div { display:flex; width:max-content; align-items:center }
+.roll { translate:-5vw }
+.roll img { width:1.04em; height:1em; margin-inline:.64em; object-fit:contain; rotate:-12deg }
+.roll img:nth-child(2) { rotate:12deg }
+#trial {
+  --field:#bcf3ff; --tile:#e9fbff; --groove:#80c8e6; --ground:#a9d8ff;
+  --unit:min(40vw,62svh,46rem);
+  display:grid; grid-template-columns:minmax(0,1fr) var(--unit);
+  grid-template-areas:"task puzzle" "help puzzle"; align-items:center;
+  gap:2.25rem 7vw; background:var(--ground); position:relative; isolation:isolate;
+  padding:clamp(5rem,9vw,13rem) 9vw clamp(4.5rem,8vw,11rem) 7vw;
+}
+#trial::before,.cast::after,.endmark::after {
+  content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/paper.svg);
+  mix-blend-mode:multiply; opacity:.2; z-index:2
+}
+#trial[data-level=priliv] { --field:#183978; --groove:#102963; --tile:#2861a8; --ground:#ffad98 }
+.task { grid-area:task; align-self:end }
+.task h2 {
+  width:max-content; max-width:100%; letter-spacing:-.048em; font-weight:760;
+  font-size:clamp(4rem,9.2vw,13rem); position:relative;
+  margin:.28em 0 .45em -.05em; transform:rotate(-3deg);
+}
+.task h2 svg { position:absolute; left:3%; top:100%; width:90%; height:.18em; color:var(--paint) }
+.task p { max-width:22em; line-height:1.33; text-wrap:pretty }
+.helpers { grid-area:help; align-self:start; position:relative }
+.controls {display:flex; align-items:center; gap:1rem; font-size:var(--small); font-weight:560; letter-spacing:-.03em}
+.meter { display:flex; gap:.6em; align-items:baseline; margin-right:1em }
+.meter b { font-size:1.65em; line-height:1; font-variant-numeric:tabular-nums }
+.controls button,.won button,.react {
+  display:flex;align-items:center;justify-content:center;gap:.45em;
+  padding-inline:1.24em; min-height:3em; border:1.6px solid; border-radius:3em;
+  transition:color var(--ease),background var(--ease),transform var(--ease);
+}
+#reset { padding:0; width:3em;flex:none }
+#feedback { font-size:var(--small); font-weight:540; margin-top:1.2em; max-width:34ch; min-height:2.8em; letter-spacing:-.018em }
+.puzzle { grid-area:puzzle; width:var(--unit); justify-self:center; container-type:inline-size }
+.playmat { position:relative; transform:rotate(3deg); isolation:isolate }
+#grid {
+  display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr);
+  touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  width:100%; aspect-ratio:1; background:var(--field); border-radius:7%;
+  gap:.9cqw; padding:2cqw; border:clamp(2px,.58cqw,5px) solid var(--ink);
+  box-shadow:inset 0 1.2cqw 0 #ffffff75,0 1.2cqw var(--groove),0 2.2cqw var(--ink),0 4cqw 0 #0f2c5e1f;
+}
+.square {
+  display:grid; place-items:center; position:relative; border-radius:16%;
+  background:var(--tile); box-shadow:inset 0 -.65cqw 0 var(--groove);
+  touch-action:none; cursor:grab; -webkit-touch-callout:none
+}
+.square:nth-child(3n+1) { background:color-mix(in srgb,var(--tile) 87%,var(--field)) }
+.square:active { scale:1; cursor:grabbing }
+.square img { width:100%; height:100%; object-fit:contain; position:absolute; pointer-events:none }
+.square.moving { z-index:4 }
+.square:focus-visible { z-index:2; outline-offset:0; outline-color:var(--ink) }
+#grid .suggested { outline:1.05cqw solid #ffab0c; z-index:1; outline-offset:-.5cqw }
+#grid .selected { outline:.95cqw solid #fff; z-index:2; outline-offset:-.42cqw; background:#fff3a0 }
+.arrows,.gesture {display:flex;align-items:center;gap:1em;justify-content:center;margin-top:10cqw; font-size:var(--small)}
+.arrows button,.browse button {
+  display:grid; place-items:center; width:clamp(45px,4vw,82px); aspect-ratio:1;
+  border:1.7px solid; border-radius:50%;
+  transition:background var(--ease),transform var(--ease),color var(--ease);
+}
+.arrows svg,.browse svg { width:56%; height:56% }
+.arrows [data-dir=left] svg,.back svg {rotate:180deg}
+.arrows [data-dir=up] svg,.react svg {rotate:-90deg}
+.arrows [data-dir=down] svg {rotate:90deg}
+.arrows .suggested { background:#ffdf6e; box-shadow:0 3px var(--ink) }
+.gesture {font-weight:550; letter-spacing:-.026em; min-height:clamp(45px,4vw,82px)}
+.won {
+  position:absolute; inset:0; border-radius:7%; background:var(--ink); color:var(--paper);
+  visibility:hidden; transform:scale(.88) rotate(-8deg); display:flex; align-items:center; flex-direction:column;
+  justify-content:center; font-size:4.6cqw; line-height:1.2; letter-spacing:-.03em;
+}
+.won img { width:24%; margin-bottom:.65em; rotate:-15deg }
+.won strong { font-size:2.22em; letter-spacing:-.06em; margin-bottom:.14em }
+.won button { margin-top:1.3em; font-size:max(.82em,14px); background:var(--paper); border:0; color:var(--ink); font-weight:600 }
+[data-won=true] .won { visibility:visible; transform:none; transition:transform .47s cubic-bezier(.3,1.7,.32,1) }
+[data-won=true] :is(.arrows,.gesture) { visibility:hidden }
+[data-won=true] #hint,[data-won=false] .prize { display:none }
+.prize { display:flex; gap:.58em; align-items:center; background:var(--ink); color:#fff; font-weight:600; padding:.86em 1.15em; border-radius:3em }
+.prize img { width:1.35em }
+.prize svg {width:1em; height:1em; rotate:-45deg}
+.prize:hover {transform:translateY(-2px)}
+.confetti { position:absolute; top:50%; left:50%; width:3cqw; height:5cqw; z-index:4; pointer-events:none }
+@media(hover:hover) {
+  .arrows button:hover,.browse button:hover,.controls button:hover,.react:hover { background:var(--ink); color:white; border-color:var(--ink); transform:translateY(-3px) }
+  .won button:hover { transform:scale(1.05) }
+  [data-level=priliv] .square:hover img { scale:1.08 }
+}
+/* A fold-out portrait for each member of the cast. */
+.crew { padding-block:clamp(4rem,7.7vw,12rem) 0 }
+.crew-head {display:flex; align-items:center; justify-content:space-between; margin:0 var(--gap) clamp(2.5rem,5vw,7.5rem)}
+.browse { display:flex; gap:.68rem; flex:none }
+.lineup {
+  display:flex; width:100%; min-height:clamp(535px,46vw,840px);
+  border-block:2px solid; isolation:isolate;
+}
+.cast {
+  --bg:#c7ef69;
+  background:var(--bg); position:relative;
+  flex:1 1 0; overflow:hidden;
+  transition:flex-grow .62s cubic-bezier(.68,.02,.22,.98);
+}
+[data-color=lilac] {--bg:#c6aafb}
+[data-color=gold] {--bg:#ffda50}
+[data-color=water] {--bg:#7fddf9}
+.cast + .cast {border-left:2px solid}
+.cast:has([aria-expanded=true]) {flex-grow:3.1}
+.cast h3 { margin:0; text-align:center; font-size:clamp(1rem,1.72vw,2.4rem); line-height:.97; font-weight:690; letter-spacing:-.05em }
+.cast h3 button { position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:0 6%; padding-top:clamp(2rem,4vw,5rem); z-index:3; transition:font-size .5s ease }
+.cast [aria-expanded=true] {font-size:clamp(2.8rem,4.78vw,6.8rem); font-weight:740; letter-spacing:-.045em; white-space:nowrap; padding-top:clamp(2.1rem,3vw,4rem) }
+.cast h3 button:focus-visible {outline-offset:-10px}
+.cast [aria-expanded=false]::after {
+  content:""; position:absolute; bottom:7%; left:50%; translate:-50%;
+  width:1.55em; height:1.55em; min-width:32px; min-height:32px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor,currentColor) center / 2.5px 100% no-repeat;
+  transition:rotate .4s ease;
+}
+.portrait { position:absolute; inset:21% auto auto 50%; width:max(29vw,320px); height:58%; translate:-50%; transition:width .6s ease,rotate .55s ease,top .5s ease,height .55s ease; rotate:-9deg }
+.portrait::before {
+  content:""; position:absolute; inset:7% 29% 1%; z-index:-1;
+  background:var(--paper); clip-path:polygon(48% 0,58% 16%,78% 2%,76% 21%,96% 17%,89% 36%,100% 47%,87% 57%,97% 78%,74% 76%,72% 95%,55% 83%,44% 100%,34% 81%,12% 89%,18% 68%,0 60%,15% 47%,0 31%,22% 29%,16% 11%,36% 17%);
+  transition:transform .65s cubic-bezier(.26,.66,.28,1);
+  transform:scale(.3) rotate(-35deg);
+}
+.portrait img { width:100%;height:100%; position:absolute; object-fit:contain; filter:drop-shadow(.3vw .5vw 0 #11132f26) }
+.cast:nth-child(even) .portrait { rotate:10deg }
+.cast:has([aria-expanded=true]) .portrait { width:min(45vw,890px); top:20%; rotate:-2deg; height:45% }
+.cast:has([aria-expanded=true]) .portrait::before { transform:scale(1.2) rotate(9deg) }
+.cast[data-who=flock]:has([aria-expanded=true]) .portrait { width:min(50vw,1120px) }
+.bio {
+  position:absolute; left:50%; bottom:6%; z-index:4; width:min(41vw,38rem); translate:-50%;
+  display:grid; justify-items:center; text-align:center; gap:1.25em; visibility:hidden; opacity:0;
+  transform:translateY(12px); font-size:var(--small);
+}
+.cast:has([aria-expanded=true]) .bio {
+  visibility:visible; opacity:1; transform:none; transition:opacity .28s .32s,transform .28s .32s;
+}
+.bio p { font-size:clamp(1rem,1.38vw,1.75rem); line-height:1.3; letter-spacing:-.026em; max-width:32ch; text-wrap:balance }
+.react { font-weight:580; letter-spacing:-.025em; border-color:currentColor }
+.react svg { width:1.06em; height:1.06em }
+[data-who=king] .react svg {rotate:-45deg}
+@media(hover:hover) {
+  .cast:hover [aria-expanded=false]::after { rotate:90deg }
+  .cast:hover:has([aria-expanded=false]) .portrait { rotate:0deg; top:18% }
+}
+
+/* End with the studio mark at the scale of the game titles. */
+.endmark {
+  display:flex; position:relative; gap:1.55vw; padding:3vw var(--gap);
+  align-items:center; justify-content:center; overflow:hidden; background:var(--ink); color:var(--paper);
+  font-size:15.9vw; font-weight:815; line-height:1.08; letter-spacing:-.058em;
+}
+.endmark svg { width:1.25em; height:1em; transition:transform .42s cubic-bezier(.22,1,.36,1) }
+.endmark:focus-visible { outline-offset:-10px }
+.endmark span { display:flex }
+.endmark i { display:inline-block; font-style:normal; transform-origin:50% 78%; transition:transform .27s,color .27s }
+.endmark i:hover { transform:translateY(-.1em) rotate(-6deg); color:#ffdd47 }
+.endmark i:hover + i,.endmark i:has(+ i:hover) { transform:translateY(-.04em) }
+.endmark:hover svg { transform:rotate(-8deg) translateY(-4%); color:var(--paint) }
+footer { margin:0; padding-inline:var(--gap); background:var(--ink); color:var(--paper); border:none; font-size:var(--small); gap:3.2vw }
+footer a:nth-child(4) { margin-left:auto }
+@media(max-width:1140px) {
+  #trial { padding-inline:5vw; gap:1.8rem 5vw; --unit:min(43vw,70svh) }
+  .controls { gap:.7rem }
+  .controls button {padding-inline:1em}
+  .meter {margin-right:.45em}
+  .cast [aria-expanded=true] {font-size:4.7vw}
+  .cast h3 button {padding-top:2.2rem}
+  footer {gap:2vw; font-size:.94rem}
+}
+@media(max-width:900px) {
+  .cast:has([aria-expanded=true]) {flex-grow:4}
+  .bio { width:49vw }
+  .portrait {width:27vw}
+  .cast:has([aria-expanded=true]) .portrait { width:48vw; height:43%; top:17% }
+  .cast[data-who=flock]:has([aria-expanded=true]) .portrait { width:60vw }
+  .cast h3 {font-size:1.88vw}
+  #trial {--unit:42vw; column-gap:4vw}
+  .task p {font-size:1.13rem}
+  .task .selector { margin-inline:0 }
+  .controls {font-size:.92rem}
+  .meter {margin-right:.15em}
+  footer {display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.65rem; padding:1.5rem var(--gap) 2.5rem}
+  footer a:nth-child(4) {margin:0}
+}
+@media(max-width:740px) {
+  #trial { --unit:min(80vw,43svh,360px); padding:3.5rem var(--gap) 3rem; grid-template-columns:1fr; gap:1.5rem; grid-template-areas:"task" "puzzle" "help" }
+  .task { display:flex; flex-direction:column; align-items:center; text-align:center }
+  .task h2 { font-size:clamp(3.5rem,14vw,5.25rem); margin:.28em 0 .58em }
+  .task p {font-size:clamp(1rem,4.35vw,1.2rem); max-width:29ch; text-wrap:balance}
+  .puzzle { margin-top:.6rem }
+  .controls {justify-content:center; font-size:clamp(.9rem,3.8vw,1.025rem);gap:clamp(.6rem,3.5vw,1.3rem)}
+  .arrows,.gesture { margin-top:10cqw; gap:.68rem; font-size:.9rem }
+  .meter {gap:.4em}
+  #feedback {margin:.75rem auto 0; text-align:center}
+  .crew {padding-top:3rem}
+  .crew-head {margin-bottom:2rem; flex-wrap:wrap; gap:.9rem}
+  .crew-head h2 {font-size:clamp(2rem,8vw,4rem)}
+  .browse {gap:.35rem}
+  .browse button {width:40px}
+  .lineup { flex-direction:column; height:clamp(650px,84svh,800px); min-height:0 }
+  .cast:has([aria-expanded=true]) { flex-grow:5.7 }
+  .cast + .cast {border-left:0; border-top:2px solid}
+  .cast h3 {font-size:clamp(1.35rem,5.9vw,2rem)}
+  .cast h3 button { padding:0 var(--gap); align-items:center; justify-content:flex-start }
+  .cast [aria-expanded=true] { align-items:flex-start; justify-content:center; padding-top:1.45rem; font-size:clamp(2rem,9.1vw,3rem) }
+  .cast [aria-expanded=false]::after { left:auto; right:var(--gap); bottom:50%; translate:0 50%; width:25px; height:25px; min-width:0;min-height:0 }
+  .cast .portrait { left:72%; top:-14%; width:30vw; height:138% }
+  .cast:has([aria-expanded=true]) .portrait { width:84%; left:50%; top:18%; height:43% }
+  .cast[data-who=flock]:has([aria-expanded=true]) .portrait { width:99% }
+  .cast[data-who=king]:has([aria-expanded=false]) .portrait { left:76%; width:25vw }
+  .bio { width:89vw; gap:.92em; bottom:5%; font-size:.94rem }
+  .bio p { font-size:clamp(.96rem,3.9vw,1.17rem) }
+  .endmark { padding:9vw var(--gap) 4vw }
+  footer { gap:.45rem 1.25rem; font-size:.83rem }
+}
+@media(max-width:350px) {
+  .crew-head h2 {font-size:1.8rem}
+  .browse button {width:35px}
+  .controls{gap:.42rem}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:740px) {
+  #trial {--unit:min(42vw,82svh); grid-template-columns:1fr var(--unit);grid-template-areas:"task puzzle" "help puzzle";padding:2rem 4vw;gap:1.2rem 4vw}
+  .task {align-items:start;text-align:start}
+  .task h2 {font-size:3.3rem}
+  .task p {font-size:1rem}
+  .controls {font-size:.8rem;gap:.36rem;justify-content:start}
+  .controls button {padding-inline:.75em}
+  #feedback {text-align:start;font-size:.92rem}
+  .arrows button {width:38px}
+  .gesture {font-size:.75rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sound[aria-pressed=true] span {animation:none}
+}
+.lineup { touch-action:pan-y pinch-zoom }
+.piece { pointer-events:auto; touch-action:pan-y pinch-zoom }
+.piece img { width:100%; height:100%; object-fit:contain; pointer-events:none; transition:scale var(--ease),rotate var(--ease) }
+.pieces {z-index:3}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .piece:hover img { scale:1.16; rotate:-9deg }
+  .piece.floe:hover img { rotate:10deg }
+}
+@media(min-width:1000px) and (min-aspect-ratio:3/2) {
+  #trial { padding-block:10svh 9svh }
+  .crew { padding-top:5vw }
+  .crew-head { margin-bottom:3.6vw }
+  .lineup { min-height:clamp(525px,41vw,900px) }
+  .cast h3 button { padding-top:2.3vw }
+  .cast:has([aria-expanded=true]) .portrait { top:20%; height:41% }
+  .bio {bottom:4.7%; gap:1em}
+}
+@media(max-width:740px) and (orientation:portrait) and (max-height:745px) {
+  #trial {padding-block:1.7rem 1rem; gap:.9rem; --unit:min(76vw,41svh)}
+  .task h2 { font-size:clamp(2.4rem,11.8vw,3.8rem); margin:.18em 0 .45em }
+  .task p { font-size:.94rem }
+  .puzzle { margin-block:.27rem }
+  .arrows button {width:40px}
+  .arrows,.gesture { margin-top:9cqw }
+  .controls {font-size:.87rem}
+  #feedback { min-height:2.4em;font-size:.92rem }
+}
+@media(max-width:360px) {
+  .cast .portrait { left:71%; width:27vw }
+  .cast[data-who=king]:has([aria-expanded=false]) .portrait {left:75%;width:21vw}
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+  <g id="wave"><path d="M0 39Q77 38 116 6T195 17Q136 4 155 17T244 40Q166 49 143 28 107 48 0 39" fill="#0081ac"/><path d="M5 38C91 37 108-3 143-2Q197-3 196 21Q174 10 155 18Q170 11 157 7C128 3 109 40 5 38" fill="#ffffec"/></g>
+  <use href="#wave" transform="translate(-16 82)"/><use href="#wave" transform="translate(270 15) scale(.47)"/>
+  <use href="#wave" transform="translate(1213 86)"/><use href="#wave" transform="translate(1139 34) scale(.41)"/>
+</svg>

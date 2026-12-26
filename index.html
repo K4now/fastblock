@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru" data-game="plyuh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Плюх! и Прилив! — игры для Android и браузера | FastBlock</title>
+  <meta name="description" content="Проведите пингвинят к прорубям в «Плюх!» или соберите три в ряд в «Прилив!». Играйте в браузере или скачайте головоломки FastBlock на Android.">
+  <meta name="theme-color" content="#87dcff">
+  <meta property="og:image" content="https://k4now.github.io/fastblock/assets/preview.jpg">
+  <meta property="og:url" content="https://k4now.github.io/fastblock/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Плюх! и Прилив! — FastBlock">
+  <meta property="og:description" content="Один свайп на всю стаю или три в ряд на рифе? Решите две задачи и соберите все шесть наклеек.">
+  <link rel="icon" href="assets/fastblock.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="coast.css">
+  <script defer src="languages.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="puzzle.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="story.js"></script>
+  <script defer src="coast.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9Zm1 3h4m-2-3v-7m-2-1 2 2 2-2" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="exchange" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4.2Q5 1 8 2.7l13 7.6q2.8 1.7 0 3.4L8 21.3q-3 1.7-3-1.5Z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6m-5.8-.5A9 9 0 1 1 4 16" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></symbol>
+    <symbol id="forward" viewBox="0 0 32 32"><path d="M2 16h27M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="mark" viewBox="0 0 48 36"><path fill="currentColor" d="M1 33 11 3h10L11 33Zm14 0L25 3h10L25 33ZM39 4l9 0-5.3 16H33z"/></symbol>
+    <symbol id="freeline" viewBox="0 0 131 44" preserveAspectRatio="none"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M100 6C70-2 2 6 3 26c2 20 124 17 125-3C130 7 87 2 68 4"/></symbol>
+    <filter id="inkprint" color-interpolation-filters="sRGB" x="-4%" y="-4%" width="108%" height="108%">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".045 .045 .05 .07 .12 .19 .42 .73 .95 1 1"/>
+        <feFuncG type="table" tableValues=".055 .055 .06 .07 .09 .14 .35 .6 .94 .98 .99"/>
+        <feFuncB type="table" tableValues=".065 .09 .115 .13 .14 .15 .19 .27 .69 .97 .99"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="silk" color-interpolation-filters="sRGB" x="-4%" y="-4%" width="108%" height="108%">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".04 .05 .13 .22 .42 .75 1 1"/>
+        <feFuncG type="table" tableValues=".06 .08 .15 .34 .49 .65 .91 1"/>
+        <feFuncB type="table" tableValues=".1 .12 .17 .45 .74 .96 1 1"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#games">Перейти к играм</a>
+  <main>
+    <section class="cover" id="games" aria-labelledby="welcome" aria-roledescription="Карусель">
+      <header class="mast">
+        <a class="brand" href="#games" aria-label="FastBlock, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>FastBlock</a>
+        <div class="game-nav" role="group" aria-label="Выберите игру">
+          <button data-select="plyuh" aria-pressed="true">Плюх!<svg aria-hidden="true"><use href="#freeline"/></svg></button>
+          <button data-select="priliv" aria-pressed="false">Прилив!<svg aria-hidden="true"><use href="#freeline"/></svg></button>
+        </div>
+        <nav id="links" aria-label="По сайту">
+          <button data-play="plyuh" aria-haspopup="dialog">В браузере</button>
+          <a href="#trial">Ваш ход</a>
+          <a href="#crew">Герои</a>
+          <a href="#guide">Как играть</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <button class="album" aria-label="Открыть коллекцию" title="Наклейки" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.9 18.3A12.6 12.6 0 1 0 17 28.5Q24 27 26.9 18.3Z" fill="#ffda40" stroke="currentColor" stroke-width="2.3"/><path d="M17 28.5Q14 16.8 27 18.2Z" fill="white" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 16Q12 21 17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 10v2m6-3v2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span aria-hidden="true">0/6</span>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+          <b aria-hidden="true">RU</b>
+          <svg class="down" aria-hidden="true"><use href="#chevron"/></svg>
+          <select id="language" aria-label="Язык сайта">
+            <option lang="ru" value="ru">Русский</option>
+            <option lang="en" value="en">English</option>
+            <option lang="es" value="es">Español</option>
+            <option lang="pt-BR" value="pt">Português</option>
+            <option lang="de" value="de">Deutsch</option>
+            <option lang="fr" value="fr">Français</option>
+          </select>
+        </label>
+        <button class="sound" aria-label="Звуки страницы" title="Включить звуки" aria-pressed="false">
+          <span></span><span></span><span></span><span></span><span></span>
+        </button>
+        <button class="android" data-download aria-haspopup="dialog" aria-label="Скачать"><svg aria-hidden="true"><use href="#download"/></svg><span>Скачать</span></button>
+        <button class="quick-play" aria-label="В браузере" data-play="plyuh" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8H21Q27 8 28 15L30 23Q29 28 25 26L20 21H12L7 26Q3 28 2 23L4 15Q5 8 11 8Z"/><path d="M8 15H14M11 12V18M20 16H20.2M23 13H23.2"/></svg>
+        </button>
+        <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+      </header>
+      <h1 class="sr" id="welcome">Плюх! и Прилив! Головоломки FastBlock</h1>
+      <div class="panorama" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="clouds"></div>
+        <div class="horizon"></div>
+        <div class="lagoon"></div>
+        <div class="shore"></div>
+      </div>
+      <div class="stage">
+        <div class="hero-art">
+          <div class="word" data-scene="plyuh" aria-hidden="true">
+          <svg class="letters" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 5H227V315H140V77H87V315H0Z"/>
+            <path d="M241 315V239C268 238 275 228 277 190L284 5H499V315H412V77H362L355 213C352 286 320 316 262 315Z"/>
+            <path fill-rule="evenodd" d="M516 5H601V122H626C632 43 669 0 740 0Q857 0 857 160T740 320C667 320 632 276 626 194H601V315H516ZM740 70C719 70 712 87 712 160S719 250 740 250 768 233 768 160 761 70 740 70Z"/>
+            <path d="M841 5H937L971 100 1006 5H1097L1025 155 1102 315H1006L969 217 933 315H840L917 158Z"/>
+            <path d="M1103 5H1200L1187 211H1117ZM1104 272a48 48 0 1 1 96 0 48 48 0 0 1-96 0Z"/>
+          </svg>
+
+          </div>
+          <div class="word" data-scene="priliv" aria-hidden="true" hidden>
+          <svg class="letters" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 5H164V315H100V77H64V315H0Z"/>
+            <path fill-rule="evenodd" d="M177 5H264Q347 5 347 109Q347 211 266 211H242V315H177ZM242 69V149H256C275 149 280 140 280 109S274 69 256 69Z"/>
+            <path d="M354 5H416V150L461 5H523V315H461V170L416 315H354Z"/>
+            <path d="M534 315V242C555 242 559 235 561 194L567 5H721V315H657V77H625L620 212Q616 315 551 315Z"/>
+            <path d="M734 5H796V150L841 5H903V315H841V170L796 315H734Z"/>
+            <path fill-rule="evenodd" d="M916 5H1002Q1085 5 1085 82C1085 123 1074 137 1053 150 1077 157 1091 177 1091 226Q1091 315 1006 315H916ZM981 66V125H994Q1018 125 1018 95T994 66ZM981 185V254H998Q1023 254 1023 219T998 185Z"/>
+            <path d="M1103 5H1200L1187 211H1117ZM1104 272a48 48 0 1 1 96 0 48 48 0 0 1-96 0Z"/>
+          </svg>
+
+          </div>
+          <svg class="traces" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
+            <g data-scene="plyuh" class="ice-lines">
+              <g class="run" fill="none" stroke="currentColor" stroke-linecap="round">
+                <path d="M95 466C160 442 262 545 368 477S220 422 298 497C358 553 464 513 534 515" stroke-width="3.5" stroke-dasharray="11 11"/>
+                <path d="m44 448 38 44m-36 4 41-48" stroke-width="5"/>
+                <path d="m836 419 62-42m-54 70 83-16m-79 45 39 5" stroke-width="6"/>
+              </g>
+              <path d="M344 554L419 525 592 508 787 520 861 563 846 599 721 624 458 619 368 596Z" fill="#1779d9"/>
+              <path d="M344 554L456 590 458 619 368 596ZM583 596L614 593 610 622 573 622ZM738 584L756 585 747 619 724 623Z" fill="#70dfff"/>
+              <path d="M344 554L419 525 592 508 787 520 861 563 734 595 481 594Z" fill="#fffef5"/>
+              <path class="pool" d="M462 561C463 546 535 542 614 543S769 551 754 568C735 589 445 587 462 561Z"/>
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">
+                <path d="M483 543C402 549 416 573 454 579M527 591Q608 602 678 591M716 589C785 587 798 564 765 553"/>
+              </g>
+              <path d="m495 550q-68-80-79-54t79 54m-31-3q-71-42-67-18t67 18m246 1q48-79 62-61t-62 61m33-2q52-42 57-20t-57 20" fill="currentColor"/>
+            </g>
+            <g data-scene="priliv" class="sea-lines" hidden>
+              <path class="pool" d="M330 558Q600 508 866 560Q630 615 330 558Z"/>
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+                <path d="M125 454Q157 481 192 451 227 481 261 451 285 470 305 467M76 489Q106 514 139 485 171 512 207 485"/>
+                <path d="M929 461Q961 484 993 454 1030 482 1056 453M995 503Q1033 525 1069 498 1106 529 1140 489"/>
+                <path d="M337 583Q390 599 514 598M700 599Q803 597 849 581"/>
+              </g>
+            </g>
+          </svg>
+          <div class="pieces" data-scene="plyuh">
+            <button class="piece drift" aria-label="Угостить пингвинёнка"><img alt="" src="assets/pieces/fish.svg"></button>
+            <button class="piece floe" aria-label="Подбросить льдинку"><img alt="" src="assets/pieces/ice_block.svg"></button>
+            <button class="piece spark" aria-label="Поймать звезду"><img alt="" src="assets/pieces/star.svg"></button>
+          </div>
+          <div class="pieces" data-scene="priliv" hidden>
+            <button class="piece drift" aria-label="Позвать черепашку"><img alt="" src="assets/pieces/mint.svg"></button>
+            <button class="piece floe" aria-label="Позвать осьминога"><img alt="" src="assets/pieces/violet.svg"></button>
+            <button class="piece spark" aria-label="Позвать рыбку"><img alt="" src="assets/pieces/sun.svg"></button>
+          </div>
+          <button class="performer" type="button" aria-label="Подбросить пингвинёнка">
+            <img class="actor" data-scene="plyuh" alt="" width="1120" height="1050" src="assets/action/plyuh.webp" fetchpriority="high" draggable="false">
+            <img class="actor" data-scene="priliv" alt="" width="900" height="703" src="assets/action/priliv.webp" draggable="false" hidden>
+          </button>
+        </div>
+        <button class="change prev" aria-label="Предыдущая игра"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+        <button class="change next" aria-label="Следующая игра"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+      <div class="poster-bottom">
+        <article class="game" data-scene="plyuh" aria-labelledby="plyuh">
+          <div class="caption">
+            <h2 id="plyuh">Плюх!</h2>
+            <p>У каждого пингвинёнка своя прорубь. А ход один на всех.</p>
+          </div>
+          <a class="start store" href="https://play.google.com/store/apps/details?id=com.fastblock.plyuh" target="_blank" rel="noopener" aria-label="Играть в «Плюх!» — открыть Google Play">
+            <img src="assets/google-play.svg" alt="" width="40" height="40">
+            <span>Играть<small>Google Play</small></span>
+            <svg aria-hidden="true"><use href="#forward"/></svg>
+          </a>
+          <button class="trailer" data-trailer="plyuh" aria-label="Трейлер «Плюх!», 24 секунды" aria-haspopup="dialog">
+            <span class="preview"><img src="video/plyuh-flock.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span>Трейлер<small>00:24</small></span>
+          </button>
+        </article>
+        <article class="game" data-scene="priliv" aria-labelledby="priliv" hidden>
+          <div class="caption">
+            <h2 id="priliv">Прилив!</h2>
+            <p>Соберите три в ряд. Фишки поплывут за пальцем.</p>
+          </div>
+          <a class="start store" href="https://play.google.com/store/apps/details?id=com.fastblock.priliv" target="_blank" rel="noopener" aria-label="Играть в «Прилив!» — открыть Google Play">
+            <img src="assets/google-play.svg" alt="" width="40" height="40">
+            <span>Играть<small>Google Play</small></span>
+            <svg aria-hidden="true"><use href="#forward"/></svg>
+          </a>
+          <button class="trailer" data-trailer="priliv" aria-label="Трейлер «Прилив!», 24 секунды" aria-haspopup="dialog">
+            <span class="preview"><img src="video/priliv-match.webp" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span>Трейлер<small>00:24</small></span>
+          </button>
+        </article>
+      </div>
+      <a href="#trial" class="dive" aria-label="Ваш ход"><svg aria-hidden="true"><use href="#forward"/></svg></a>
+      <p class="sr" aria-live="polite" id="current-game"></p>
+    </section>
+
+    <div class="deep">
+      <div class="strip" aria-hidden="true">
+        <div class="roll">
+          <div data-scene="plyuh">
+            <img src="assets/pieces/star.svg" alt="">324 уровня
+            <img src="assets/pieces/fish.svg" alt="">Рыбалка
+            <img src="assets/pieces/ice_block.svg" alt="">Ледовый марафон
+          </div>
+          <div data-scene="priliv" hidden>
+            <img src="assets/pieces/coral.svg" alt="">108 уровней
+            <img src="assets/pieces/violet.svg" alt="">Три в ряд
+            <img src="assets/pieces/mint.svg" alt="">Бесконечный заплыв
+          </div>
+        </div>
+      </div>
+      <section id="trial" data-level="plyuh" data-won="false" aria-labelledby="turn">
+        <div class="reef" aria-hidden="true">
+          <img src="assets/coast/reef_narwhal.svg" alt="" loading="lazy">
+          <img src="assets/coast/reef_fish.svg" alt="" loading="lazy">
+          <img src="assets/coast/reef_jelly.svg" alt="" loading="lazy">
+        </div>
+        <div class="task">
+          <div class="selector" role="group" aria-label="Выберите задачу">
+            <button data-guide="plyuh" aria-pressed="true">Плюх!</button>
+            <button data-guide="priliv" aria-pressed="false">Прилив!</button>
+          </div>
+          <h2 id="turn">Ваш ход!
+            <svg viewBox="0 0 366 25" aria-hidden="true" preserveAspectRatio="none"><path d="M4 20Q107 -2 358 6Q149 9 44 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </h2>
+          <p id="challenge-goal"></p>
+        </div>
+        <div class="puzzle">
+          <div class="playmat">
+            <div id="grid" tabindex="0" role="group" aria-label="Игровое поле пять на пять" aria-describedby="challenge-goal"></div>
+            <div class="won">
+              <img src="assets/pieces/star.svg" alt="">
+              <strong>Получилось!</strong>
+              <span id="result"></span>
+              <button id="another">Другая задача<svg aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+          <div class="arrows" role="group" aria-label="Куда скользить">
+            <button data-dir="left" aria-label="Влево"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+            <button data-dir="up" aria-label="Вверх"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+            <button data-dir="down" aria-label="Вниз"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+            <button data-dir="right" aria-label="Вправо"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+          </div>
+          <div class="gesture" data-scene="priliv" hidden><svg aria-hidden="true"><use href="#exchange"/></svg>Выберите две соседние фишки</div>
+        </div>
+        <div class="helpers">
+          <div class="controls">
+            <span class="meter">Ходы <b id="moves">0</b></span>
+            <button id="hint"><svg aria-hidden="true"><use href="#bulb"/></svg>Подсказка</button>
+            <a class="prize" href="https://play.google.com/store/apps/details?id=com.fastblock.plyuh" target="_blank" rel="noopener" aria-label="Играть — открыть Google Play">
+              <img src="assets/google-play.svg" alt="" width="24" height="24">Играть<svg aria-hidden="true"><use href="#forward"/></svg>
+            </a>
+            <button id="reset" title="Сначала" aria-label="Начать задачу сначала"><svg aria-hidden="true"><use href="#again"/></svg></button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+
+      <section class="crew" id="crew" aria-labelledby="crew-title">
+        <div class="crew-head">
+          <h2 id="crew-title">Вся компания</h2>
+          <div class="browse">
+            <button aria-label="Предыдущий герой" class="back"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+            <button aria-label="Следующий герой" class="forth"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+          </div>
+        </div>
+        <div class="lineup">
+          <article class="cast" data-color="lime" data-who="flock">
+            <h3><button aria-expanded="true" aria-controls="flock-info">Пингвинята</button></h3>
+            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/flock.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div id="flock-info" class="bio">
+              <p>Едут все разом. Чтобы один остановился у проруби, поставьте другого на его пути.</p>
+              <button class="react">Подпрыгнуть<svg aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+          </article>
+          <article class="cast" data-color="lilac" data-who="crab">
+            <h3><button aria-expanded="false" aria-controls="crab-info">Краб</button></h3>
+            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/crab-watch.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div id="crab-info" class="bio" inert>
+              <p>Ходит по льду вслед за стаей. Красные следы подскажут, куда краб шагнёт в следующий раз.</p>
+              <button class="react">Щёлкнуть клешнями<svg aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+          </article>
+          <article class="cast" data-color="gold" data-who="whale">
+            <h3><button aria-expanded="false" aria-controls="whale-info">Китёнок</button></h3>
+            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/captain.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div id="whale-info" class="bio" inert>
+              <p id="costume" aria-live="polite">Капитанская фуражка открывается за 60 звёзд. Что ещё есть в гардеробе?</p>
+              <button class="react">Сменить наряд<svg aria-hidden="true"><use href="#again"/></svg></button>
+            </div>
+          </article>
+          <article class="cast" data-color="water" data-who="king">
+            <h3><button aria-expanded="false" aria-controls="king-info">Король Клешня</button></h3>
+            <div class="portrait"><img fetchpriority="low" decoding="async" src="assets/cast/king.webp" alt="" draggable="false" width="640" height="420"></div>
+            <div id="king-info" class="bio" inert>
+              <p>Встречайте на 25-м уровне. Чтобы отобрать корону, собирайте фишки, показанные у шкалы здоровья.</p>
+              <button class="react">Оглушить короля<svg aria-hidden="true"><use href="#forward"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="guide" class="guide" aria-labelledby="steps-heading">
+        <h2 id="steps-heading">Как играть<svg aria-hidden="true"><use href="#forward"/></svg></h2>
+        <div class="selector" role="group" aria-label="Выберите игру">
+          <button data-guide="plyuh" aria-pressed="true">Плюх!</button>
+          <button data-guide="priliv" aria-pressed="false">Прилив!</button>
+        </div>
+        <div class="lesson">
+          <div class="board">
+            <video id="example" preload="none" muted playsinline width="720" height="720" poster="video/plyuh-flock.webp" src="video/plyuh-flock.mp4" aria-label="Как пингвинята скользят по льду"></video>
+            <button type="button" id="replay" class="round" aria-label="Показать ход"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <div class="rules">
+            <div class="rule-list" data-rules="plyuh">
+              <details name="ice" data-clip="plyuh-flock" open>
+                <summary>Один ход на всю стаю</summary>
+                <p>Проведите пальцем или мышью по льду. Все пингвинята заскользят в одну сторону. Помогите каждому попасть в свою прорубь.</p>
+              </details>
+              <details name="ice" data-clip="plyuh-fish">
+                <summary>Рыбалка</summary>
+                <p>Соберите всех рыбок, чтобы открыть прорубь. Следите за красным следом на льду. Туда краб шагнёт в следующий ход.</p>
+              </details>
+              <details name="ice" data-clip="plyuh-portal">
+                <summary>Водовороты</summary>
+                <p>Направьте пингвинёнка в фиолетовый водоворот. Он вынырнет из второго и остановится. Отсюда можно сделать следующий ход.</p>
+              </details>
+            </div>
+            <div class="rule-list" data-rules="priliv" hidden>
+              <details name="water" data-clip="priliv-match" open>
+                <summary>Три в ряд</summary>
+                <p>Поменяйте соседние фишки местами, чтобы собрать хотя бы три одинаковые в ряд. Новые фишки поплывут в сторону вашего жеста.</p>
+              </details>
+              <details name="water" data-clip="priliv-wave">
+                <summary>Поворот волны</summary>
+                <p>Когда кольцо заполнится, нажмите «Волна» и соберите тройку. Не отпуская фишку, поверните под прямым углом. Волна смоет ещё одну полосу до края поля.</p>
+              </details>
+              <details name="water" data-clip="priliv-echo">
+                <summary>Золотое эхо</summary>
+                <p>На поле остался золотой след? Следующим ходом соберите тройку на одной из отмеченных клеток. Эхо очистит строку и столбец.</p>
+              </details>
+            </div>
+            <div class="options">
+              <a class="start compact" id="try" href="https://play.google.com/store/apps/details?id=com.fastblock.plyuh" target="_blank" rel="noopener">
+                Играть в Google Play<svg aria-hidden="true"><use href="#forward"/></svg>
+              </a>
+              <button data-play="plyuh" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg>В браузере</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="questions">
+        <h2 id="questions">Вопросы<br> об&nbsp;играх</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Сколько уровней в каждой игре?</summary>
+            <p>В игре «Плюх!» 324 уровня и ледовый марафон. В игре «Прилив!» 108 уровней и бесконечный заплыв. В обеих играх можно вернуться к пройденным задачам за тремя звёздами.</p>
+          </details>
+          <details>
+            <summary>Как играть без интернета?</summary>
+            <p>Скачайте <button class="inline" data-download aria-haspopup="dialog">версию для Android</button> и установите её на телефон. Для прохождения не нужны интернет и регистрация.</p>
+          </details>
+          <details>
+            <summary>Где хранится прогресс?</summary>
+            <p>Веб-версия сохраняет партию в этом браузере, а приложение для Android хранит её на телефоне. Сохранения между ними не переносятся. Очистка данных сайта или приложения удалит прогресс.</p>
+          </details>
+          <details>
+            <summary>Как получить три звезды в «Плюх!»?</summary>
+            <p>Число рядом с кубком показывает кратчайший путь. Уложитесь в это количество ходов. Если застряли, нажмите на лампочку. Подсказка не снижает оценку.</p>
+          </details>
+          <details>
+            <summary>Как победить Короля Клешню в «Прилив!»?</summary>
+            <p>Собирайте фишки, показанные рядом со шкалой здоровья краба. Следите за направлением течения. Клешня может развернуть его прямо во время поединка.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="shoal" aria-hidden="true">
+        <img src="assets/coast/reef_seal.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_penguin.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_orca.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_angel.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_dragon.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_puffer.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_manta.svg" alt="" loading="lazy">
+        <img src="assets/coast/reef_lampfish.svg" alt="" loading="lazy">
+        <svg viewBox="0 0 360 28" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0 12Q18 22 35 12T69 12T103 12T137 12T171 12T205 12T239 12T273 12T307 12T341 12Q350 6 360 8V28H0Z"/>
+        </svg>
+      </div>
+      <a class="endmark" href="#games" aria-label="FastBlock, наверх">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span aria-hidden="true">FastBlock</span>
+      </a>
+      <footer>
+        <a href="#trial">Ваш ход</a>
+        <a href="#crew">Герои</a>
+        <a href="#faq">Вопросы</a>
+        <a href="mailto:K4now@yandex.ru">Поддержка</a>
+        <a id="privacy" href="https://k4now.github.io/fastblock-privacy/plyuh/ru-RU.html" target="_blank" rel="noopener">Конфиденциальность</a>
+        <a class="up" href="#games">Наверх<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      </footer>
+    </div>
+  </main>
+
+  <dialog id="book" aria-labelledby="book-title">
+    <button type="button" class="round dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="book-title">Наклейки</h2>
+    <p id="book-count"></p>
+    <div class="sheet"></div>
+    <p id="book-tip"></p>
+    <button id="find-sticker" class="start">К играм<svg aria-hidden="true"><use href="#forward"/></svg></button>
+    <a class="start" href="assets/FastBlock-stickers.zip" id="pack" download hidden>Скачать наклейки<svg aria-hidden="true"><use href="#download"/></svg></a>
+  </dialog>
+  <p class="sr" id="found" role="status"></p>
+  <dialog id="media" aria-label="Игра">
+    <div id="screen"></div>
+    <button type="button" class="round dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="download-dialog" aria-labelledby="download-title">
+    <button type="button" class="round dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="download-title">Скачать</h2>
+    <p>Установочные файлы для Android. Выберите игру для скачивания.</p>
+    <a class="apk" href="android/plyuh-0.3.6.apk" download>
+      <img src="assets/plyuh-icon.webp" alt="" width="64" height="64">
+      <span>Плюх!<small>Версия 0.3.6 · 65 МБ</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    </a>
+    <a class="apk" href="android/priliv-0.5.6.apk" download>
+      <img src="assets/priliv-icon.webp" alt="" width="64" height="64">
+      <span>Прилив!<small>Версия 0.5.6 · 69 МБ</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    </a>
+  </dialog>
+</body>
+</html>

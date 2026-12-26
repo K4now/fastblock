@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="336" viewBox="0 0 100 105">
+  <defs>
+    <linearGradient id="top" x1="35%" y1="31%" x2="53%" y2="100%">
+      <stop stop-color="#4247b7"/><stop offset=".29" stop-color="#6677f6"/>
+      <stop offset=".76" stop-color="#81aaff"/><stop offset="1" stop-color="#5950dc"/>
+    </linearGradient>
+    <linearGradient id="side" x2="100%" y2="0%">
+      <stop stop-color="#282981"/><stop offset=".13" stop-color="#676ff3"/>
+      <stop offset=".4" stop-color="#373ac1"/><stop offset=".8" stop-color="#534bda"/>
+      <stop offset="1" stop-color="#282584"/>
+    </linearGradient>
+    <linearGradient id="snow" x1=".42" x2=".49" y2="1">
+      <stop stop-color="#fff"/><stop offset=".51" stop-color="#f0fcff"/><stop offset="1" stop-color="#bae5ff"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1=".1" y1=".9" x2=".7" y2=".2">
+      <stop stop-color="#d8fbff"/><stop offset="1" stop-color="#b2ecff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="12" width="94" height="92" rx="17" fill="#1156b2" opacity=".37"/>
+  <rect x="4" y="3" width="92" height="95" rx="16" stroke="#262c87" stroke-width="4" fill="url(#side)"/>
+  <rect x="5" y="3" width="90" height="80" rx="16" fill="#3a40b8"/>
+  <rect x="7" y="4" width="86" height="75" rx="14" fill="url(#top)"/>
+  <path d="M7 25L32 27L9 64Q6 60 7 25M23 76L59 22H78L42 76ZM48 76L79 29H84L54 76Z" fill="url(#reflection)" opacity=".72"/>
+  <path d="M7 60L37 70L69 66L91 42L88 69L72 78L23 76Z" fill="#4432c6" opacity=".34"/>
+  <path d="M9 35L11 62L15 69L15 35Z" fill="#c6faff" opacity=".65"/>
+  <path d="M7 59L13 69L22 74L72 75L89 69L91 61L93 69L84 77L66 82L20 81Q6 80 7 59" fill="#4648bf"/>
+  <path d="M90 44L90 64L85 72L75 76M19 76H40" fill="none" stroke="#bceaff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M5 38V19Q4 4 22 4H77Q96 4 95 19V31Q90 44 79 32L74 35Q62 44 55 31L38 30Q28 51 18 38Q9 48 5 38" fill="#4248ba"/>
+  <path d="M5 34V19Q4 4 22 4H77Q96 4 95 19V28Q90 40 79 29L74 31Q62 40 55 27L38 27Q28 47 18 34Q8 44 5 34" fill="#a5d6ff"/>
+  <path d="M5 27V19Q5 4 22 4H77Q95 4 95 19V23Q90 32 79 24Q68 35 56 21L36 22Q27 40 18 28Q10 35 5 27" fill="url(#snow)"/>
+  <path d="M10 19Q11 7 24 7H74Q84 7 88 14Q68 10 54 14Q28 11 10 19" fill="white"/>
+  <path d="M20 88L41 89L34 96H23ZM76 85L91 80Q92 90 81 94L65 95Z" fill="#273292" opacity=".58"/>
+  <g fill="#e1faff">
+    <path d="M71 38Q72 47 79 48Q71 49 70 58Q69 49 63 48Q70 47 71 38Z"/>
+    <circle cx="80" cy="40" r="2.5"/><circle cx="18" cy="45" r="2"/>
+  </g>
+</svg>

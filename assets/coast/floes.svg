@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+  <g id="chunk">
+    <path d="M0 24L97 12 241 33 230 58 110 74 9 59Z" fill="#087ade"/>
+    <path d="M-1 24L111 39 110 74 9 59Z" fill="#6ec7ff"/>
+    <path d="M194 34L186 65 168 67 179 41M62 36L79 36 83 66 66 65" fill="#56e4ff"/>
+    <path d="M0 24L109 4 216 15 241 33 111 47Z" fill="#fffdf3"/>
+    <path d="M11 70L115 80 239 68 112 86Z" fill="#adfcff"/>
+  </g>
+  <use href="#chunk" transform="translate(-69 28) rotate(4)"/>
+  <use href="#chunk" transform="translate(203 6) scale(.48)"/>
+  <use href="#chunk" transform="translate(238 101) scale(.26)"/>
+  <use href="#chunk" transform="translate(1113 76) scale(.56) rotate(-3)"/>
+  <use href="#chunk" transform="translate(1296 26) scale(.91) rotate(-4)"/>
+</svg>

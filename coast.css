@@ -1,0 +1,362 @@
+/* The header floats above a full-bleed, layered seascape. */
+:root {
+  --ink:#101831;
+  --paint:#194bea;
+  --sky:#87dcff;
+  --mist:#d8f6ff;
+  --surface:#46e3fd;
+  --mid:#128cff;
+  --depth:#1249cf;
+  --peak:url(assets/coast/polar.svg);
+  --sun:#ffd63a;
+  --shade:#112eaf;
+  --foam:#fffdee;
+}
+:root[data-game=priliv] {
+  --paint:#f84221;
+  --sky:#ffbb61;
+  --mist:#ffe790;
+  --surface:#67ffeb;
+  --mid:#00a7bb;
+  --depth:#005071;
+  --peak:url(assets/coast/tropic.svg);
+  --sun:#fff6a6;
+  --shade:#b92536;
+}
+.cover { background:var(--sky); padding-block:clamp(16px,3.2svh,48px) clamp(42px,8svh,100px) }
+.cover::after { opacity:.15 }
+.mast { gap:clamp(.65rem,1.37vw,2rem); font-weight:630; position:relative }
+.mast .game-nav { position:relative; transform:none; left:auto; margin-left:3.5vw; gap:0; font-size:clamp(1.05rem,1.45vw,1.9rem) }
+.mast nav { gap:1.55vw }
+.mast .album { display:flex; align-items:center; gap:.3em; font-weight:720; letter-spacing:-.03em; min-height:44px }
+.album svg { width:1.7em; height:1.7em; transition:transform .32s ease }
+.album:hover svg { transform:rotate(18deg) scale(1.15) }
+.album span { font-variant-numeric:tabular-nums }
+.language { position:relative; display:flex; align-items:center; gap:.26em; height:44px }
+.language svg { width:1.19em; height:1.19em }
+.language svg.down { width:.72em; height:.72em }
+.language select { position:absolute; inset:0; cursor:pointer; font:inherit; width:100%; opacity:0 }
+.language:focus-within { outline:2px solid; outline-offset:3px }
+.mast .android { border:2px solid; padding:.76em 1.16em }
+.mast .android:hover { border-color:var(--ink); color:var(--foam) }
+.sound[aria-pressed=false]::after { box-shadow:0 0 0 2px var(--sky) }
+.game-nav svg { color:var(--ink) }
+.mast .game-nav button { padding:.48em .92em }
+.mast nav a[href="#crew"] { display:none }
+.panorama { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; background:linear-gradient(to bottom,var(--sky) 0%,var(--mist) 56%) }
+.panorama > * { position:absolute; background-size:100% 100%; background-repeat:no-repeat; transition:translate .42s ease-out }
+.sun { width:clamp(130px,17vw,400px); aspect-ratio:1; right:-1.3%; top:17%; background:var(--sun); border-radius:50%; translate:calc(var(--dx,0px)*.4) 0 }
+.clouds { top:7%; height:43%; width:104%; left:-2%; background-image:url(assets/coast/clouds.svg); translate:var(--dx,0px) var(--dy,0px) }
+.horizon { width:102%; left:-1%; bottom:42%; height:34%; background-image:var(--peak); translate:calc(var(--dx,0px)*-.43) 0 }
+.lagoon { bottom:0; width:100%; height:42.4%; background-image:url(assets/coast/water.svg), linear-gradient(var(--surface) 0%,var(--mid) 36%,var(--depth) 70%) }
+.shore { width:104%; left:-2%; top:60%; height:18%; translate:calc(var(--dx,0px)*-1.6) calc(var(--dy,0px)*-.35); background-image:url(assets/coast/floes.svg) }
+[data-game=priliv] .shore { background-image:url(assets/coast/waves.svg) }
+.wash { z-index:0; overflow:hidden }
+.wash > .panorama { z-index:0 }
+.stage,.poster-bottom { z-index:1 }
+.poster-bottom { position:relative; color:#fff }
+.hero-art { top:51%; height:min(96%,60vw); width:min(80%,138svh) }
+.word { top:6%; width:100%; height:51%; transform:rotate(-4deg) skewX(-5deg); filter:drop-shadow(.15cqw 1cqw 0 var(--shade)) drop-shadow(0 .48cqw 0 #162f701e) }
+.letters { stroke:var(--foam); stroke-width:11; paint-order:stroke fill; stroke-linejoin:round }
+:root:is(:lang(pt),:lang(fr))[data-game=priliv] .word { top:12%; height:46% }
+.performer { width:min(58%,96cqh); top:61%; transform:rotate(-11deg); filter:drop-shadow(.35cqw .85cqw 0 #1733a133) }
+[data-game=priliv] .performer { top:55%; width:min(57%,89cqh) }
+.piece { filter:drop-shadow(0 .44cqw 0 #10183144); min-width:38px }
+.piece img { filter:drop-shadow(0 -2px 0 white) drop-shadow(2px 1px 0 white) drop-shadow(-2px 1px 0 white) }
+.drift { left:7%; width:13%; top:46% }
+.floe { left:81%; width:11%; top:49% }
+.spark { left:66%; top:5%; width:7.8% }
+[data-game=priliv] .drift { left:7%; top:45%; width:12% }
+[data-game=priliv] .floe { width:12%; top:44% }
+[data-game=priliv] .spark { width:8%; left:60%; top:8% }
+.traces { color:var(--foam) }
+.ice-lines .run { opacity:.96 }
+.pool { fill:#152971 }
+.ice-lines .pool ~ * { color:#008eff }
+.change { top:52%; background:var(--foam); border:2px solid; box-shadow:0 4px var(--ink); z-index:4 }
+.change svg { width:56%; height:56% }
+.change.prev { rotate:0deg; box-shadow:0 4px var(--ink) }
+.prev svg { rotate:180deg }
+.change:hover { background:#ffdf46; color:var(--ink) }
+.change:hover svg { color:inherit }
+.change:active { translate:0 calc(-50% + 3px); box-shadow:0 1px var(--ink) }
+.caption p { font-weight:570; max-width:18em; font-size:clamp(1rem,1.57vw,2.1rem); line-height:1.25; text-wrap:balance }
+.store { box-shadow:0 .2em 0 #071f70; background:var(--foam); color:var(--ink); border:2px solid var(--ink); font-weight:760; gap:.75em }
+.store small { font-weight:600 }
+.store:focus-visible { outline-color:white }
+.store:hover:not(:active) { background:#ffe852; box-shadow:0 .29em 0 #0e1956; transform:translateY(-.1em) rotate(-2deg) }
+.preview { border:3px solid var(--foam); border-radius:8%; box-shadow:0 4px var(--ink) }
+.preview svg { background:var(--foam) }
+.trailer small { font-weight:540 }
+.dive { position:absolute; bottom:.45svh; left:50%; translate:-50%; width:3rem; height:6svh; display:grid; place-items:center; color:white; z-index:3 }
+.dive svg { rotate:90deg; width:1.45rem; height:1.45rem }
+@media(min-width:1650px) { .mast nav a[href="#crew"] { display:block } }
+@media(min-width:901px) and (max-width:1220px) {
+  .mast .game-nav { margin-left:.3vw }
+  .mast { gap:1.22vw }
+  .mast .android { padding:.7em }
+  .mast nav { gap:1.6vw }
+}
+@media(min-width:901px) and (max-width:1020px) {
+  .mast .android span, .language svg:first-child { display:none }
+}
+@media(max-width:900px) {
+  .mast .album {margin-left:auto}
+  .mast .game-nav {margin-left:0}
+  .mast {gap:.6rem}
+  .sound {margin-left:0}
+  .mast:has(.menu[aria-expanded=true]) nav { z-index:9; top:calc(100% + .55rem); padding:1rem 2rem; min-width:14rem; gap:.4em; border-radius:1rem; box-shadow:0 6px var(--shade) }
+  .mast:has(.menu[aria-expanded=true]) nav a[href="#crew"] { display:block }
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  .cover { padding-bottom:7vw }
+  .hero-art {width:97%; height:71vw; top:49%}
+  .change {top:69%}
+  .word {height:47%; top:7%}
+  .horizon {height:25%}
+  .sun {right:-5%}
+  .caption p {font-size:1rem}
+  .dive {height:5vw}
+  .mast .game-nav {font-size:1rem}
+  .mast .android {padding:.56em .7em}
+}
+@media(max-width:830px) { .mast .android span {display:none} .mast .android {padding:.65em} }
+@media(max-width:760px) and (orientation:portrait), (max-width:555px) {
+  .cover {padding-block:max(13px,env(safe-area-inset-top)) max(2.4rem,5.9svh)}
+  .mast { grid-template-columns:1fr auto auto auto auto; column-gap:clamp(.18rem,2.4vw,.8rem); row-gap:1.3svh }
+  .mast .brand {font-size:clamp(1.25rem,5.6vw,1.95rem)}
+  .mast .game-nav {font-size:clamp(1rem,4.6vw,1.45rem); gap:.45em}
+  .mast .album {position:absolute; left:0; bottom:0; font-size:.94rem; min-height:40px}
+  .mast .android {width:39px; height:39px; padding:0}
+  .mast .android svg {width:1.25em; height:1.25em}
+  .language { font-size:.9rem; gap:.18rem }
+  .language svg:first-child { width:1.1em; height:1.1em }
+  .sun {right:-11%; width:38vw; top:21%}
+  .clouds {width:155%;left:-24%; height:26%; top:12%}
+  .horizon {width:118%; left:-9%; height:min(27%,42vw); bottom:44%}
+  .lagoon {height:44.4%; background-image:url(assets/coast/water.svg),linear-gradient(var(--surface),var(--mid) 23%,var(--depth) 59%)}
+  .shore {height:12%; top:60%; width:125%; left:-12.5%}
+  .hero-art {width:100%;height:min(91%,121vw);top:50%}
+  .word {top:6%; height:38%}
+  :root:is(:lang(pt),:lang(fr))[data-game=priliv] .word { top:11%; height:34% }
+  .drift,[data-game=priliv] .drift { width:17%; top:36%; left:2% }
+  .floe,[data-game=priliv] .floe {width:15.5%; top:35%; left:84%}
+  .spark,[data-game=priliv] .spark { width:11%; left:60%; top:1% }
+  .performer {width:min(85%,81cqh);top:65%}
+  [data-game=priliv] .performer {width:min(83%,75cqh);top:59%}
+  .change {top:66%;width:43px;box-shadow:0 3px var(--ink)}
+  .game {gap:clamp(.8rem,2.7svh,1.7rem) 5vw}
+  .caption p {font-size:clamp(1.02rem,4.45vw,1.35rem); max-width:19em}
+  .store { gap:.47em; font-size:clamp(1rem,4.8vw,1.48rem) }
+  .trailer {gap:.65em; font-size:.98rem}
+  .dive {height:max(1.85rem,4svh); bottom:0}
+  .dive svg {width:1.22rem}
+}
+@media(max-width:390px) {
+  .mast {column-gap:.8vw}
+  .mast .game-nav {gap:.28em}
+  .mast .game-nav button { padding-inline:.75em }
+  .mast .album {font-size:.84rem}
+  .store {gap:.38em; padding-inline:.76em}
+  .trailer {gap:.46em}
+  .preview {width:3.5em}
+}
+@media(max-width:358px) {
+  .mast .brand {font-size:1.1rem}
+  .language svg:first-child {display:none}
+  .trailer {font-size:.85rem}
+  .store {font-size:.96rem}
+  .mast .game-nav {font-size:.93rem}
+}
+@media(max-width:555px) and (max-height:665px) {
+  .mast {row-gap:0}
+  .cover {padding-block:7px 16px}
+  .game {row-gap:.88rem}
+  .caption p {font-size:.97rem}
+  .dive {display:none}
+  .hero-art {height:95%}
+  .change {width:38px}
+  .mast .album {min-height:34px}
+}
+@media(orientation:landscape) and (max-height:630px) and (min-width:556px) {
+  .cover {padding-block:2.4svh 4.1svh}
+  .dive {display:none}
+  .hero-art {width:min(83%,130svh);height:93%}
+  .caption p {font-size:clamp(.82rem,1.9vw,1.08rem)}
+  .store {gap:.38em; padding-inline:.73em; font-size:.96rem}
+  .sun {top:13%;width:21svh}
+  .mast .game-nav {font-size:.96rem}
+  .mast .android {padding:.68em}
+}
+@media(orientation:landscape) and (max-width:730px) and (min-width:556px) {
+  .mast {gap:.5rem}
+  .mast .brand {font-size:1.14rem}
+  .mast .game-nav button {padding-inline:.6em}
+  .mast .album {font-size:.82rem}
+  .language {font-size:.83rem}
+  .language svg:first-child {display:none}
+  .mast .android {width:35px;height:35px}
+  .trailer {font-size:.82rem}
+}
+
+/* A fold-out sheet. Empty outlines link back to the missing stickers. */
+#book {
+  width:min(91vw,510px); max-height:94dvh; overflow-y:auto; background:#fffced;
+  text-align:center; border:2px solid; border-radius:1.55rem; padding:2.4rem 2rem;
+  box-shadow:0 .65rem 0 #3463ee; isolation:isolate;
+}
+#book .dismiss {z-index:2;right:1rem; top:1rem; width:2.5rem; height:2.5rem}
+#book h2 {margin:0; font-size:clamp(2rem,7.8vw,3.8rem); line-height:1; letter-spacing:-.06em; transform:rotate(-3deg)}
+#book-count {font-size:1.07rem; margin:.85rem 0 1.3rem; color:#1e46c3; font-weight:680}
+#book-tip {font-size:1.01rem; text-wrap:balance; margin:1.4rem auto 1.3rem}
+#book .start {font-size:1.05rem; padding:1.04em 1.45em}
+#book #pack svg {rotate:none; width:1.25em; height:1.25em}
+.sheet {display:grid; grid-template-columns:repeat(3,1fr); gap:.7em}
+.sheet button {position:relative; aspect-ratio:1; rotate:-9deg}
+.sheet button:nth-child(even) {rotate:9deg}
+.sheet .got {cursor:default}
+.sheet img {width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 0 #7883ad3d)}
+.sheet button:not(.got) img {filter:brightness(.1);opacity:.13}
+.sheet button:not(.got)::after {content:"?";font-size:2rem;font-weight:800;position:absolute;inset:0;display:grid;place-items:center}
+.sheet button:not(.got):hover img {filter:grayscale(.45);opacity:.7}
+.sheet button:not(.got):hover::after {opacity:0}
+.flying {position:fixed;z-index:10;pointer-events:none;object-fit:contain}
+.album.full svg {filter:drop-shadow(0 0 4px #fff)}
+.album.full span {text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:500px){
+  #book {padding:2.7rem 1.2rem 1.7rem}
+  #book .dismiss {width:2.1rem;height:2.1rem;top:.7rem;right:.7rem}
+}
+.ripple {width:6.5rem;height:1.7rem;position:absolute;translate:-50% -50%;border:2px solid #fff9;border-radius:50%;pointer-events:none;z-index:1}
+@media(min-width:1000px) and (min-aspect-ratio:5/4) {
+  .change {top:68%}
+  .hero-art {width:min(79%,137svh)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .panorama .clouds {animation:drift 18s ease-in-out infinite alternate}
+  .panorama .shore {animation:float 3s ease-in-out infinite alternate}
+  .piece.drift img {animation:float 2.7s ease-in-out -.55s infinite alternate}
+  .piece.floe img {animation:float 2.5s ease-in-out -1.6s infinite alternate}
+  .piece.spark img {animation:glow 2.8s ease-in-out infinite alternate}
+  .dive svg {animation:float 1.5s ease-in-out infinite alternate}
+  .actor:not([data-moving]) {animation:bob 2.4s ease-in-out infinite alternate}
+  @keyframes float {from{translate:0 -3px}to{translate:0 4px}}
+  @keyframes drift {from{transform:translateX(-1%)}to{transform:translateX(1.6%)}}
+  @keyframes glow {to{transform:rotate(12deg) scale(1.06)}}
+  @keyframes bob {to{transform:translateY(-2.2%)}}
+}
+
+/* Below the waterline */
+.strip {background:#ffe157;color:var(--ink); font-size:clamp(1.7rem,3.8vw,5.75rem); border-block:2px solid; letter-spacing:-.043em}
+[data-game=priliv] .strip {background:#ff9977}
+#trial {
+  --beam:#116dd7; --sink:#122781; --flash:#ffdf47;
+  background:linear-gradient(180deg,var(--beam),var(--sink)); color:#fff; overflow:hidden;
+}
+#trial[data-level=priliv] { --beam:#007c98; --sink:#042451 }
+#trial .reef {
+  position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:url(assets/coast/reef_coral.svg) -3% 107% / 13% auto, url(assets/coast/reef_fern.svg) 6% 106% / 10% auto,
+    url(assets/coast/reef_kelp.svg) -3% 105% / 9% auto, url(assets/coast/reef_fan.svg) 105% 107% / 15% auto,
+    url(assets/coast/reef_kelp.svg) 102% 119% / 12% auto, url(assets/coast/refract.svg) center / 100% 100%;
+  background-repeat:no-repeat;
+}
+.reef img {position:absolute;width:8%;top:7%;left:29%;translate:var(--swim,0) 0;rotate:7deg}
+.reef img:nth-child(2) {top:81%;left:35%;width:5.7%;rotate:-18deg}
+.reef img:nth-child(3) {left:auto;top:48%;right:1%;width:6%;rotate:12deg;translate:0 calc(var(--swim,0px) * -.5)}
+#trial .task h2 svg {color:var(--flash)}
+#trial .task p {font-weight:550}
+#trial .selector [aria-pressed=true] {color:var(--flash)}
+#trial .arrows button {background:var(--foam);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+#trial .arrows .suggested,#trial .arrows button:hover {background:var(--flash);transform:translateY(-3px)}
+#grid {color:var(--ink)}
+#grid:focus-visible {outline-color:var(--flash)}
+#trial .controls button:hover,#trial .prize {background:var(--flash);color:var(--ink);border-color:var(--flash)}
+#trial .won {background:#102148;color:#fff}
+#trial .won span {text-align:center;max-width:90%}
+#trial .won button {background:#ffda4b;color:var(--ink)}
+#trial .task h2 {text-wrap:balance}
+.controls .meter {white-space:nowrap}
+#feedback {text-wrap:balance}
+#screen video::cue {font:600 1.1rem Onest, sans-serif;background:#061834ed;color:#fff}
+#guide .rules {min-width:0}
+#guide .rules summary {padding-right:.4em}
+#guide details p {color:inherit}
+#guide .compact {background:var(--foam)}
+#guide .compact:hover {background:var(--ink)}
+[data-game=priliv] #guide {background:#ff8155}
+#faq h2 {font-size:min(7vw,10rem)}
+#faq {grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr)}
+#download-dialog {border-radius:1.75rem;border:2px solid var(--ink);box-shadow:0 7px var(--ink)}
+#download-title {padding-right:2.6rem; overflow-wrap:anywhere}
+:lang(fr) #download-dialog h2 {font-size:clamp(1.6rem,7vw,2.7rem)}
+@media(max-width:1140px) {
+  #trial .reef {background-size:10% auto,9% auto,6% auto,11% auto,9% auto,100% 100%}
+  .reef img:nth-child(3) {right:-1%}
+}
+@media(max-width:900px) {
+  #faq {grid-template-columns:1fr}
+  #faq h2 {font-size:clamp(2rem,8vw,4.4rem)}
+  #download-dialog h2 {font-size:1.9rem}
+}
+@media(max-width:740px) {
+  .reef img {width:13%;top:8%;left:6%;translate:calc(var(--swim,0px)*.34) 0}
+  .reef img:nth-child(2) {width:10%;top:37%;left:auto;right:-1%}
+  .reef img:nth-child(3) {width:11%;top:67%;right:auto;left:0}
+  #trial .reef {background-size:16% auto,0,10% auto,15% auto,11% auto,100% 100%}
+  #trial .task p {max-width:30ch}
+  #trial #feedback {max-width:75%}
+  #trial .controls {gap:.67em}
+  #trial .controls button {padding-inline:.86em}
+  #trial .controls #reset {padding:0}
+  .crew-head h2 {font-size:clamp(1.62rem,7.6vw,4rem)}
+  :is(:lang(de),:lang(fr)) .crew-head h2 {font-size:6.7vw}
+  .crew .cast h3 [aria-expanded=false] {font-size:clamp(1.12rem,5.15vw,2rem)}
+}
+@media(max-width:555px) {
+  #guide h2 {font-size:11.2vw}
+  #guide .options {flex-direction:column}
+  #trial .task h2 {font-size:12vw}
+  #download-dialog h2 {font-size:1.8rem}
+  #screen video::cue {font-size:1rem}
+}
+@media(max-width:350px) {
+  #trial .controls {font-size:.8rem}
+  :lang(fr) #download-dialog h2 {font-size:1.42rem}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:740px) {
+  .reef img {display:none}
+  #trial .controls {font-size:.76rem;gap:.45em}
+  #trial .task h2 {font-size:3rem}
+  #trial .reef {background-size:0,0,0,9% auto,7% auto,100% 100%}
+}
+.quick-play {display:none}
+@media(max-width:760px) and (orientation:portrait), (max-width:555px) {
+  .mast .quick-play { display:grid;place-items:center;position:absolute;right:0;bottom:0;width:44px;height:40px }
+  .quick-play svg {width:1.75rem;height:1.75rem}
+  .horizon {width:104%;left:-2%;height:min(22%,37vw)}
+  .shore {width:114%;left:-7%}
+  .lagoon {background-size:120% 85%,100% 100%}
+  #trial .reef {background-position:-4% 101%,0, -4% 101%,104% 101%,103% 102%,center}
+}
+@media(orientation:landscape) and (max-width:999px) and (min-width:556px) {
+  .cover .change {top:70%}
+}
+.shoal {display:flex;align-items:end;justify-content:space-evenly;position:relative;overflow:hidden;height:13vw}
+.shoal img {width:11%; translate:0 12%; rotate:-12deg; transition:transform .39s cubic-bezier(.15,.88,.38,1.35)}
+.shoal img:nth-child(even) {rotate:9deg;translate:0 31%}
+.shoal img:nth-child(3n) {width:14%;translate:0 7%}
+.shoal img:hover {transform:translateY(-28%) rotate(-12deg)}
+.shoal svg {width:100%;height:6vw;position:absolute;bottom:-1px;left:0;pointer-events:none}
+#faq {padding-bottom:clamp(2rem,4vw,6rem)}
+@media(max-width:740px) {
+  .shoal {height:28vw}
+  .shoal img:nth-child(-n+4) {width:25%}
+  .shoal img:nth-child(n+5) {display:none}
+  .shoal svg {height:13vw;width:180%}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .shoal img {animation:float 1.65s ease-in-out infinite alternate}
+  .shoal img:nth-child(2n) {animation-delay:-.76s}
+  .shoal img:nth-child(3n) {animation-delay:-1.5s}
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34b5f7">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Fastblock</title>
+  <style>
+    html, body, canvas {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    canvas { display: block; outline: none }
+    body, #status {
+      background: #34b5f7;
+      color: #0c2b50;
+      font: 800 1.125rem/1.35 system-ui, sans-serif;
+    }
+    #status {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      gap: 1.2rem;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    progress {
+      width: min(60vw, 14rem);
+      height: 1rem;
+      accent-color: #143658;
+    }
+    button {
+      font: inherit;
+      border: 0;
+      color: inherit;
+      background: white;
+      border-radius: 2rem;
+      padding: .65rem 1.2rem;
+      cursor: pointer;
+    }
+  </style>
+  <script defer src="godot.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0"></canvas>
+  <div id="status">
+    <span id="notice" role="status"></span>
+    <progress aria-labelledby="notice" hidden></progress>
+    <button hidden></button>
+    <noscript>
+      Включите JavaScript для игры.<br>
+      <span lang="en">Enable JavaScript to play.</span><br>
+      <span lang="es">Activa JavaScript para jugar.</span><br>
+      <span lang="pt">Ative o JavaScript para jogar.</span><br>
+      <span lang="de">Aktiviere JavaScript zum Spielen.</span><br>
+      <span lang="fr">Active JavaScript pour jouer.</span>
+    </noscript>
+  </div>
+</body>
+</html>
