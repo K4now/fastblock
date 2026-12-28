@@ -1,0 +1,9 @@
+# Default for new sessions in this trusted project.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+tool_output_token_limit = 3000
+
+[agents]
+max_concurrent_threads_per_session = 1
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"

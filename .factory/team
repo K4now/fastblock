@@ -1,0 +1,103 @@
+#!/bin/sh
+# A normal check is local. Only explicitly named roles can start Codex.
+set -eu
+cd "$(dirname "$0")/.."
+repo=K4now/fastblock
+
+usage() {
+    echo 'Usage: .factory/team chat | check | [--task ID] [--title NAME] {planner|verifier|regression} "brief"' >&2
+    echo '       .factory/team [--task ID] [--title NAME] builder {--check | --approved codex/branch "brief"}' >&2
+    exit 2
+}
+
+task=
+if [ "${1:-}" = --task ]; then
+    task=${2:-}
+    case "$task" in ''|[!a-z0-9]*|*[!a-z0-9._-]*) usage ;; esac
+    [ "${#task}" -le 80 ] || usage
+    shift 2
+fi
+title=
+if [ "${1:-}" = --title ]; then
+    [ "$#" -ge 3 ] || usage
+    title=$2
+    shift 2
+fi
+role=${1:-}
+case "$role" in
+    chat)
+        [ "$#" -eq 1 ] && [ -z "$task" ] || usage
+        exec codex --model gpt-6.2-sol -c 'model_reasoning_effort="medium"' \
+            -c agents.enabled=false -c tool_output_token_limit=3000 ;;
+    check)
+        [ "$#" -eq 1 ] || usage
+        exec node .factory/verify.cjs ;;
+    planner|regression|verifier)
+        [ "$#" -eq 2 ] || usage
+        case "$2" in *[![:space:]]*) ;; *) usage ;; esac
+        sandbox=read-only
+        if [ "$role" = verifier ]; then sandbox=workspace-write; fi
+        prompt="Follow this role for the brief below. Do not delegate or launch another agent.
+$(cat ".codex/agents/$role.toml")
+
+$2" ;;
+    builder)
+        case "${2:-}" in
+            --check)
+                [ "$#" -eq 2 ] || usage
+                prompt="Check read-only GitHub access for $repo. Report main SHA, first line of README.md
+and repository push permission from metadata. Do not write, run project code, delegate or create a PR." ;;
+            --approved)
+                [ "$#" -eq 4 ] || usage
+                case "$4" in *[![:space:]]*) ;; *) usage ;; esac
+                case "$3" in codex/?*) ;; *) usage ;; esac
+                git check-ref-format "refs/heads/$3" || usage
+                prompt="You are the builder in Codex Cloud. Use only https://github.com/$repo (clone it if necessary).
+Base main. Work branch $3. The owner approved this task, its checks and one draft PR to main.
+$(cat .codex/agents/builder.toml)
+If AGENTS.md is absent on main, use these instructions. No other external writes.
+If the branch already exists, confirm the PR belongs to this task before changing anything.
+Return draft PR URL, HEAD SHA and checks, or an exact blocker and patch if publication fails.
+
+Approved brief:
+$4" ;;
+            *) usage ;;
+        esac ;;
+    *) usage ;;
+esac
+
+# Read the two single-line settings from the same profiles as named agents.
+profile=".codex/agents/$role.toml"
+model=$(sed -n 's/^model = "\([^"]*\)"$/\1/p' "$profile")
+effort=$(sed -n 's/^model_reasoning_effort = "\([^"]*\)"$/\1/p' "$profile")
+if [ -z "$model" ] || [ -z "$effort" ]; then
+    echo "Missing model or effort in $profile" >&2
+    exit 2
+fi
+command -v python3 >/dev/null && [ -f .factory/local_result.py ] || {
+    echo 'Python 3 and .factory/local_result.py required' >&2
+    exit 127
+}
+command -v codex >/dev/null || { echo 'Codex CLI not found' >&2; exit 127; }
+
+# One atomic reservation per coordinated task, shared by local worktrees.
+# Keep it even on failure. A disconnected Cloud client can leave a live job.
+if [ -n "$task" ]; then
+    common=$(git rev-parse --git-common-dir)
+    mkdir -p "$common/factory-tasks"
+    if ! mkdir "$common/factory-tasks/$task" 2>/dev/null; then
+        echo "Не удалось занять ID $task. Проверь предыдущий запуск и права на каталог Git. Codex не запущен." >&2
+        exit 3
+    fi
+fi
+export FACTORY_TASK="$task" FACTORY_ROLE="$role" FACTORY_MODEL="$model" FACTORY_REPO="$repo" FACTORY_TITLE="$title"
+if [ "$role" = builder ]; then
+    printf '%s\n' "$prompt" | python3 .factory/local_result.py --cloud --env "${CODEX_CLOUD_ENV:-asenvcfg_base}" \
+        --model "$model" --effort "$effort" -
+else
+    set -- --ephemeral --no-subagents --disable multi_agent_v2 --sandbox "$sandbox" \
+        --model "$model" --effort "$effort" --verbosity low --web-search disabled \
+        --disable apps --disable plugins --no-read-memories -c tool_output_token_limit=2400
+    if [ "$role" = planner ]; then set -- "$@" --disable shell_tool; fi
+    printf '%s\n' "$prompt" | python3 .factory/local_result.py "$@" -
+fi
