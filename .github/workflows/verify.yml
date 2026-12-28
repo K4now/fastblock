@@ -22,11 +22,15 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:.factory/pstack)" = defc4895e1ba72b7192d051a9560ee9d0c6ad363
           sh -n .factory/team
+          python3 .factory/test_team.py
           python3 - <<'PY'
           import pathlib, tomllib
+          config = tomllib.loads(pathlib.Path(".codex/config.toml").read_text())
+          assert config["agents"]["max_concurrent_threads_per_session"] == 1
           for role in ("planner", "builder", "verifier", "regression"):
               agent = tomllib.loads(pathlib.Path(f".codex/agents/{role}.toml").read_text())
               assert agent["name"] == role and agent["description"] and agent["developer_instructions"]
+              assert agent["model"] and agent["model_reasoning_effort"]
           PY
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
