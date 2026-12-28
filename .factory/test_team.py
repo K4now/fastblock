@@ -1,4 +1,5 @@
 """Exercise the team CLI in a disposable repository without running agents or apps."""
+import json
 import os
 import shutil
 import subprocess
@@ -18,6 +19,7 @@ printf '%s\n' "${0##*/}" "$@" >> "$HOME/args"
 if [ "${0##*/}" = codex ]; then
     cat >> "$HOME/prompt"
     echo '{"type":"item.completed","item":{"type":"command_execution","aggregated_output":"RAW_LOG"}}'
+    echo '{"type":"item.completed","item":{"type":"file_change","changes":[{"path":"game/main.gd","kind":"add"},{"path":".env","kind":"update"}]}}'
     echo '{"type":"item.completed","item":{"type":"agent_message","text":"verdict"}}'
     if [ "$STUB_STATUS" = 18 ]; then exit 0; fi
     echo '{"type":"turn.completed","usage":{"input_tokens":123,"cached_input_tokens":100,"output_tokens":5}}'
@@ -72,6 +74,18 @@ class TeamTest(unittest.TestCase):
             self.assertEqual(calls[calls.index(flag) + 1], value)
         self.assertIn(args[-1], self.prompt.read_text())
         return calls
+
+    def test_progress_does_not_store_prompt_or_transcript(self):
+        self.model("--task", "live", "--title", "Test task", "planner", "PRIVATE_PROMPT")
+        [file] = (self.root / ".git/factory-live").glob("*.json")
+        raw = file.read_text()
+        for value in ("PRIVATE_PROMPT", "RAW_LOG", ".env", "verdict"):
+            self.assertNotIn(value, raw)
+        run = json.loads(raw)
+        self.assertEqual((run["title"], run["task"], run["status"]), ("Test task", "live", "done"))
+        self.assertEqual(run["usage"], {"input": 123, "cached": 100, "output": 5})
+        self.assertEqual(run["files"][0]["path"], "game/main.gd")
+        self.assertTrue(run["handoffs"])
 
     def test_chat_selects_one_local_worker(self):
         calls = self.team("chat")

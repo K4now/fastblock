@@ -5,8 +5,8 @@ cd "$(dirname "$0")/.."
 repo=K4now/fastblock
 
 usage() {
-    echo 'Usage: .factory/team chat | check | [--task ID] {planner|verifier|regression} "brief"' >&2
-    echo '       .factory/team [--task ID] builder {--check | --approved codex/branch "brief"}' >&2
+    echo 'Usage: .factory/team chat | check | [--task ID] [--title NAME] {planner|verifier|regression} "brief"' >&2
+    echo '       .factory/team [--task ID] [--title NAME] builder {--check | --approved codex/branch "brief"}' >&2
     exit 2
 }
 
@@ -15,6 +15,12 @@ if [ "${1:-}" = --task ]; then
     task=${2:-}
     case "$task" in ''|[!a-z0-9]*|*[!a-z0-9._-]*) usage ;; esac
     [ "${#task}" -le 80 ] || usage
+    shift 2
+fi
+title=
+if [ "${1:-}" = --title ]; then
+    [ "$#" -ge 3 ] || usage
+    title=$2
     shift 2
 fi
 role=${1:-}
@@ -68,12 +74,10 @@ if [ -z "$model" ] || [ -z "$effort" ]; then
     echo "Missing model or effort in $profile" >&2
     exit 2
 fi
-if [ "$role" != builder ]; then
-    command -v python3 >/dev/null && [ -f .factory/local_result.py ] || {
-        echo 'Python 3 and .factory/local_result.py required' >&2
-        exit 127
-    }
-fi
+command -v python3 >/dev/null && [ -f .factory/local_result.py ] || {
+    echo 'Python 3 and .factory/local_result.py required' >&2
+    exit 127
+}
 command -v codex >/dev/null || { echo 'Codex CLI not found' >&2; exit 127; }
 
 # One atomic reservation per coordinated task, shared by local worktrees.
@@ -86,8 +90,9 @@ if [ -n "$task" ]; then
         exit 3
     fi
 fi
+export FACTORY_TASK="$task" FACTORY_ROLE="$role" FACTORY_MODEL="$model" FACTORY_REPO="$repo" FACTORY_TITLE="$title"
 if [ "$role" = builder ]; then
-    printf '%s\n' "$prompt" | codex exec --cloud --env "${CODEX_CLOUD_ENV:-asenvcfg_base}" \
+    printf '%s\n' "$prompt" | python3 .factory/local_result.py --cloud --env "${CODEX_CLOUD_ENV:-asenvcfg_base}" \
         --model "$model" --effort "$effort" -
 else
     set -- --ephemeral --no-subagents --disable multi_agent_v2 --sandbox "$sandbox" \
