@@ -1,22 +1,22 @@
 #!/bin/sh
-# Dango runs in Codex Cloud. Local roles use separate Codex sessions.
+# The builder runs in Codex Cloud. Local roles use separate Codex sessions.
 set -eu
 cd "$(dirname "$0")/.."
 repo=K4now/fastblock
 case "${1:-}" in
-  matcha|nori|wasabi)
+  planner|regression|verifier)
     if [ "$#" -ne 2 ] || [ -z "$2" ]; then
       echo 'Expected a brief for the selected role' >&2; exit 2
     fi
     sandbox=read-only
-    if [ "$1" = wasabi ]; then sandbox=workspace-write; fi
+    if [ "$1" = verifier ]; then sandbox=workspace-write; fi
     {
       cat ".codex/agents/$1.toml"
       printf '\nAct as this role for the following brief only. Do not delegate.\n%s\n' "$2"
     } | codex exec --ephemeral --no-subagents --sandbox "$sandbox" -
     exit $? ;;
-  dango) shift ;;
-  *) echo 'Expected matcha, dango, wasabi or nori' >&2; exit 2 ;;
+  builder) shift ;;
+  *) echo 'Expected planner, builder, verifier or regression' >&2; exit 2 ;;
 esac
 case "${1:-}" in
   --check)
@@ -24,14 +24,14 @@ case "${1:-}" in
 and repository push permission from metadata. Do not write, run project code or create a PR." ;;
   --approved)
     if [ "$#" -ne 3 ] || [ -z "$3" ]; then
-      echo 'Usage: .factory/team dango --approved codex/branch "approved task and acceptance criteria"' >&2
+      echo 'Usage: .factory/team builder --approved codex/branch "approved task and acceptance criteria"' >&2
       exit 2
     fi
     case "$2" in codex/?*) ;; *) echo 'Expected codex/branch' >&2; exit 2 ;; esac
     git check-ref-format "refs/heads/$2"
-    prompt="You are Dango in Codex Cloud. Use only https://github.com/$repo (clone it if necessary).
+    prompt="You are the builder in Codex Cloud. Use only https://github.com/$repo (clone it if necessary).
 Base main. Work branch $2. The owner approved this task, its checks and one draft PR to main.
-$(cat .codex/agents/dango.toml)
+$(cat .codex/agents/builder.toml)
 If AGENTS.md is absent on main, use these instructions. No other external writes.
 If the branch already exists, confirm the PR belongs to this task before changing anything.
 Return draft PR URL, HEAD SHA and checks, or an exact blocker and patch if publication fails.

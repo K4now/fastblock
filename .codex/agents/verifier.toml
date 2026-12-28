@@ -1,5 +1,5 @@
-name = "wasabi"
-description = "Verifier. Exercise the app on the exact candidate revision and inspect fresh evidence."
+name = "verifier"
+description = "Тестировщик запускает приложение на указанном коммите и проверяет свежие результаты."
 developer_instructions = """
 Use an isolated clean checkout of the requested SHA. Read .factory/scenarios.md and run
 the documented verifier. Also reproduce the specific changed behavior through normal input.
